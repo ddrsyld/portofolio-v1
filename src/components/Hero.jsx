@@ -70,14 +70,15 @@ function HeroVisualArchitecture() {
   return (
     <div
       data-tactical-target="true"
-      className="relative border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface/85 dark:bg-gpt-darkSurface/85 p-4 clip-chamfer-sm overflow-hidden"
+      className="relative border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface/85 dark:bg-gpt-darkSurface/85 p-2.5 sm:p-4 clip-chamfer-sm overflow-hidden"
     >
-      <div className="flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1.5">
+      <div className="flex items-center justify-between text-[9px] sm:text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1 sm:mb-1.5">
         <span>System Architecture Triad</span>
-        <span>Hover node to inspect</span>
+        <span className="hidden sm:inline">Hover node to inspect</span>
+        <span className="sm:hidden">Tap node</span>
       </div>
 
-      <div className="relative w-full h-44 sm:h-48">
+      <div className="relative w-full h-32 sm:h-48">
         <svg
           viewBox="0 0 420 205"
           className="w-full h-full overflow-visible"
@@ -210,11 +211,11 @@ function HeroVisualArchitecture() {
         </svg>
       </div>
 
-      <div className="pt-2 mt-1 border-t border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 flex items-center justify-between gap-3 text-[11px] font-mono-tech">
+      <div className="pt-1.5 sm:pt-2 mt-1 border-t border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 flex items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono-tech">
         <span className="text-black dark:text-white font-medium truncate">
           {activeNode.caption}
         </span>
-        <span className="text-gpt-lightMuted dark:text-gpt-darkMuted shrink-0 uppercase">
+        <span className="text-gpt-lightMuted dark:text-gpt-darkMuted shrink-0 uppercase hidden sm:inline">
           {activeNode.label}
         </span>
       </div>
@@ -230,17 +231,17 @@ export default function Hero() {
       footerLeft: 'Prologue · Scroll to morph into Metrics',
       footerRight: 'GDGoC PENS · Surabaya',
       render: () => (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-6 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-2.5 sm:space-y-4">
             <SlideElement from="left" delay={0.05}>
-              <div className="space-y-1 pb-3 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
-                <div className="text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+              <div className="space-y-0.5 sm:space-y-1 pb-2 sm:pb-3 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+                <div className="text-[10px] sm:text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
                   R&amp;D Web Development at GDGoC PENS · Surabaya
                 </div>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-[1.04] text-balance">
+                <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-[1.04] text-balance">
                   <ScrambleText text="de·dy ri·syal·di" />
                 </h1>
-                <div className="flex flex-wrap items-center gap-3 text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
                   <span>/ˈde.di riˈʃal.di/</span>
                   <span aria-hidden="true">·</span>
                   <span className="italic text-black dark:text-white">noun</span>
@@ -255,10 +256,10 @@ export default function Hero() {
             </SlideElement>
 
             <SlideElement from="bottom" delay={0.22}>
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 pt-0.5 sm:pt-1">
                 <a
                   href="#about"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black font-condensed font-bold text-xs tracking-widest uppercase hover:opacity-85 transition-opacity clip-chamfer-sm whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-black text-white dark:bg-white dark:text-black font-condensed font-bold text-[11px] sm:text-xs tracking-widest uppercase hover:opacity-85 transition-opacity clip-chamfer-sm whitespace-nowrap shrink-0"
                 >
                   <ScrambleText text="Enter Chapter I" />
                   <ArrowDown className="w-3.5 h-3.5" />
@@ -268,28 +269,28 @@ export default function Hero() {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-black/80 dark:border-white/80 text-black dark:text-white font-condensed font-bold text-xs tracking-widest uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors clip-chamfer-sm whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 border border-black/80 dark:border-white/80 text-black dark:text-white font-condensed font-bold text-[11px] sm:text-xs tracking-widest uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors clip-chamfer-sm whitespace-nowrap shrink-0"
                 >
                   <LinkedInIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </a>
 
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white font-condensed font-bold text-xs tracking-widest uppercase hover:border-black dark:hover:border-white transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white font-condensed font-bold text-[11px] sm:text-xs tracking-widest uppercase hover:border-black dark:hover:border-white transition-colors whitespace-nowrap shrink-0"
                 >
                   <GithubIcon className="w-3.5 h-3.5" />
                   <span>GitHub</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </a>
 
                 <a
                   href={personalInfo.resumePdf}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted hover:text-black dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 sm:py-2.5 text-[11px] sm:text-xs font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted hover:text-black dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Resume</span>
@@ -307,6 +308,7 @@ export default function Hero() {
               caption="An illustrated walk from PENS Surabaya to modern web systems"
               pins={SKYLINE_PINS}
               aspectClass="aspect-[16/10]"
+              mobileHeightClass="h-24 sm:h-40 lg:h-auto"
             />
           </SlideElement>
         </div>
@@ -318,61 +320,67 @@ export default function Hero() {
       footerLeft: 'Metrics Snapshot · Keep scrolling for Origin Walk',
       footerRight: 'PENS · 2026',
       render: () => (
-        <div className="space-y-10 py-6">
+        <div className="space-y-4 sm:space-y-10 py-1 sm:py-6">
           <SlideElement from="bottom" delay={0.04}>
-            <div className="max-w-3xl space-y-3">
-              <div className="text-xs font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
+            <div className="max-w-3xl space-y-2 sm:space-y-3">
+              <div className="text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
                 Verified Metrics · 2026
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none text-balance">
+              <h2 className="font-display text-2xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none text-balance">
                 Academic Rigor &amp; Practical Engineering.
               </h2>
-              <p className="text-sm sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
+              <p className="text-xs sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
                 Combining computer science discipline at PENS, national and international competition honors, and web R&amp;D leadership at GDGoC PENS.
               </p>
             </div>
           </SlideElement>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-6 border-t border-gpt-lightBorder dark:border-gpt-darkBorder">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-8 pt-3.5 sm:pt-6 border-t border-gpt-lightBorder dark:border-gpt-darkBorder">
             <SlideElement from="bottom" delay={0.12}>
-              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8">
-                <span className="font-display text-5xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
-                  3.65<sup className="text-2xl font-mono-tech opacity-60">/4.0</sup>
+              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8 flex sm:block items-baseline justify-between gap-4">
+                <span className="font-display text-3xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
+                  3.65<sup className="text-base sm:text-2xl font-mono-tech opacity-60">/4.0</sup>
                 </span>
-                <span className="font-condensed font-bold text-lg uppercase tracking-wider block mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
-                  PENS GPA
-                </span>
-                <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block mt-1">
-                  D4 Game Tech / Informatics
-                </span>
+                <div className="text-right sm:text-left">
+                  <span className="font-condensed font-bold text-sm sm:text-lg uppercase tracking-wider block sm:mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                    PENS GPA
+                  </span>
+                  <span className="font-mono-tech text-[10px] sm:text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block sm:mt-1">
+                    D4 Game Tech / Informatics
+                  </span>
+                </div>
               </div>
             </SlideElement>
 
             <SlideElement from="bottom" delay={0.2}>
-              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8">
-                <span className="font-display text-5xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
-                  06<sup className="text-2xl font-mono-tech opacity-60">+</sup>
+              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8 flex sm:block items-baseline justify-between gap-4">
+                <span className="font-display text-3xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
+                  06<sup className="text-base sm:text-2xl font-mono-tech opacity-60">+</sup>
                 </span>
-                <span className="font-condensed font-bold text-lg uppercase tracking-wider block mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
-                  Verified Honors
-                </span>
-                <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block mt-1">
-                  KMIPN VII, PERTAMUDA, GSIC USA
-                </span>
+                <div className="text-right sm:text-left">
+                  <span className="font-condensed font-bold text-sm sm:text-lg uppercase tracking-wider block sm:mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                    Verified Honors
+                  </span>
+                  <span className="font-mono-tech text-[10px] sm:text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block sm:mt-1">
+                    KMIPN VII, PERTAMUDA, GSIC USA
+                  </span>
+                </div>
               </div>
             </SlideElement>
 
             <SlideElement from="bottom" delay={0.28}>
-              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8">
-                <span className="font-display text-5xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
+              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8 flex sm:block items-baseline justify-between gap-4">
+                <span className="font-display text-3xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
                   04
                 </span>
-                <span className="font-condensed font-bold text-lg uppercase tracking-wider block mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
-                  Core Verticals
-                </span>
-                <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block mt-1">
-                  Web, AI/ML, Desktop, Cloud
-                </span>
+                <div className="text-right sm:text-left">
+                  <span className="font-condensed font-bold text-sm sm:text-lg uppercase tracking-wider block sm:mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                    Core Verticals
+                  </span>
+                  <span className="font-mono-tech text-[10px] sm:text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block sm:mt-1">
+                    Web, AI/ML, Desktop, Cloud
+                  </span>
+                </div>
               </div>
             </SlideElement>
           </div>

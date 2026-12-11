@@ -1,6 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 
+const DESKTOP_ASPECT_MAP = {
+  'aspect-[4/3]': 'lg:aspect-[4/3]',
+  'aspect-[16/10]': 'lg:aspect-[16/10]',
+};
+
 export default function ParallaxWalkScene({
   imageSrc,
   imageAlt,
@@ -9,6 +14,7 @@ export default function ParallaxWalkScene({
   locationTag,
   pins = [],
   aspectClass = 'aspect-[4/3]',
+  mobileHeightClass = 'h-28 sm:h-40 lg:h-auto',
   className = '',
 }) {
   const containerRef = useRef(null);
@@ -16,17 +22,15 @@ export default function ParallaxWalkScene({
   const [activePin, setActivePin] = useState(null);
   const [imgError, setImgError] = useState(false);
 
-  // Scroll-driven walk parallax (scrubbed smoothly)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
-  const scrollShiftY = useTransform(smoothScroll, [0, 1], [-24, 24]);
-  const scrollShiftX = useTransform(smoothScroll, [0, 1], [-18, 18]);
+  const scrollShiftY = useTransform(smoothScroll, [0, 1], [-18, 18]);
+  const scrollShiftX = useTransform(smoothScroll, [0, 1], [-14, 14]);
   const scrollScale = useTransform(smoothScroll, [0, 0.5, 1], [0.98, 1.04, 0.99]);
 
-  // Mouse-driven unexpected 3D tilt & multi-plane parallax
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 220, damping: 24 });
@@ -55,6 +59,8 @@ export default function ParallaxWalkScene({
     my.set(0);
   };
 
+  const desktopAspect = DESKTOP_ASPECT_MAP[aspectClass] || 'lg:aspect-[4/3]';
+
   return (
     <div ref={containerRef} style={{ perspective: 1200 }} className={className}>
       <motion.div
@@ -67,18 +73,16 @@ export default function ParallaxWalkScene({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className={`relative w-full ${aspectClass} border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface overflow-hidden clip-chamfer transition-colors duration-200 ${
+        className={`relative w-full ${mobileHeightClass} ${desktopAspect} border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface overflow-hidden clip-chamfer transition-colors duration-200 ${
           hovered ? 'border-black dark:border-white' : ''
         }`}
       >
-        {/* Background Counter-Shifting Editorial Hatching */}
         <motion.div
           aria-hidden="true"
           style={{ x: hatchX, y: hatchY, scale: 1.12 }}
           className="absolute inset-0 tech-hatch opacity-70 pointer-events-none"
         />
 
-        {/* Scroll + Mouse Parallax Artwork Layer */}
         <motion.div
           style={{
             x: artX,
@@ -88,7 +92,7 @@ export default function ParallaxWalkScene({
             scale: hovered ? 1.06 : scrollScale,
           }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-3 sm:inset-5 flex items-center justify-center pointer-events-none"
+          className="absolute inset-2 sm:inset-4 flex items-center justify-center pointer-events-none"
         >
           {!imgError ? (
             <img
@@ -99,22 +103,18 @@ export default function ParallaxWalkScene({
               className="w-full h-full object-contain mix-blend-multiply dark:invert dark:mix-blend-screen select-none transition-transform duration-500"
             />
           ) : (
-            <div className="w-full h-full border border-dashed border-gpt-lightBorder dark:border-gpt-darkBorder flex flex-col items-center justify-center p-6 text-center">
-              <span className="font-condensed font-bold text-lg uppercase tracking-wider text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+            <div className="w-full h-full border border-dashed border-gpt-lightBorder dark:border-gpt-darkBorder flex flex-col items-center justify-center p-4 text-center">
+              <span className="font-condensed font-bold text-base uppercase tracking-wider text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
                 {chapterLabel}
-              </span>
-              <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted mt-1">
-                {caption}
               </span>
             </div>
           )}
         </motion.div>
 
-        {/* Interactive Floating Landmark Pins */}
         {pins.length > 0 && (
           <motion.div
             style={{ x: pinFloatX, y: pinFloatY, transform: 'translateZ(28px)' }}
-            className="absolute inset-0 z-20 pointer-events-none"
+            className="absolute inset-0 z-20 pointer-events-none hidden sm:block"
           >
             {pins.map((pin, idx) => {
               const isOpen = activePin === idx;
@@ -160,22 +160,20 @@ export default function ParallaxWalkScene({
           </motion.div>
         )}
 
-        {/* Top Editorial Stamp */}
         <div
           style={{ transform: 'translateZ(20px)' }}
-          className="relative z-10 flex items-center justify-between px-4 py-2.5 border-b border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 bg-gpt-lightBg/85 dark:bg-gpt-darkBg/85 backdrop-blur-sm text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted"
+          className="relative z-10 flex items-center justify-between px-3 sm:px-4 py-1.5 sm:py-2 border-b border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 bg-gpt-lightBg/85 dark:bg-gpt-darkBg/85 backdrop-blur-sm text-[9px] sm:text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted"
         >
           <span className="text-black dark:text-white font-medium">{chapterLabel}</span>
           <span>{locationTag}</span>
         </div>
 
-        {/* Bottom Editorial Caption Strip */}
         <div
           style={{ transform: 'translateZ(20px)' }}
-          className="absolute bottom-0 inset-x-0 z-10 px-4 py-2.5 border-t border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 bg-gpt-lightBg/90 dark:bg-gpt-darkBg/90 backdrop-blur-sm flex items-center justify-between gap-4 text-[11px] font-mono-tech"
+          className="hidden sm:flex absolute bottom-0 inset-x-0 z-10 px-4 py-2 border-t border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 bg-gpt-lightBg/90 dark:bg-gpt-darkBg/90 backdrop-blur-sm items-center justify-between gap-4 text-[11px] font-mono-tech"
         >
           <span className="text-gpt-lightText dark:text-gpt-darkText truncate">{caption}</span>
-          <span className="text-gpt-lightMuted dark:text-gpt-darkMuted shrink-0 hidden sm:inline">
+          <span className="text-gpt-lightMuted dark:text-gpt-darkMuted shrink-0">
             Scroll &amp; hover for depth
           </span>
         </div>
