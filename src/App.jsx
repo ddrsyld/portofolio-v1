@@ -8,6 +8,8 @@ import Achievements from './components/Achievements';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import TacticalReticle from './components/TacticalReticle';
+import PresentationRail from './components/PresentationRail';
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -27,10 +29,12 @@ export default function App() {
     }
   }, [isDark]);
 
-  const toggleTheme = () => setIsDark(!isDark);
+  const toggleTheme = () => setIsDark((prev) => !prev);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gpt-lightBg text-gpt-lightText dark:bg-gpt-darkBg dark:text-gpt-darkText transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-gpt-lightBg text-gpt-lightText dark:bg-gpt-darkBg dark:text-gpt-darkText transition-colors duration-200 overflow-x-clip">
+      <TacticalReticle />
+      <PresentationRail />
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
       <main className="flex-grow">
         <Hero />

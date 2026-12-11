@@ -1,123 +1,137 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Monitor, Brain, Layers, CloudCog, Filter } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { skillItems } from '../data/portfolioData';
+import TacticalParallaxCard from './TacticalParallaxCard';
+import ScrambleText from './ScrambleText';
+import { PinnedPresentationSection, SlideElement } from './ScrollChoreography';
+
+const CAPABILITY_GROUPS = [
+  {
+    id: 'web',
+    num: '01',
+    label: 'Web & Backend',
+    summary:
+      'Used to architect modern React frontends, scalable Laravel backends, structured REST APIs, and fast relational database schemas.',
+  },
+  {
+    id: 'ai-ml',
+    num: '02',
+    label: 'AI & Data Science',
+    summary:
+      'Used to transform raw operational datasets into automated classification, summarization, and decision-support pipelines.',
+  },
+  {
+    id: 'desktop',
+    num: '03',
+    label: 'Desktop & Systems',
+    summary:
+      'Used to build native Windows software with MVVM GUIs, type-safe C# engines, and object-oriented client systems.',
+  },
+  {
+    id: 'cloud',
+    num: '04',
+    label: 'Cloud & DevOps',
+    summary:
+      'Used to deploy services reliably on cloud infrastructure, coordinate multi-developer Git workflows, and ship in agile sprints.',
+  },
+];
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const beats = CAPABILITY_GROUPS.map((group, gIdx) => {
+    const groupSkills = skillItems.filter((item) => item.category === group.id);
+    return {
+      id: `skill-${group.id}`,
+      label: `${group.num} · ${group.label}`,
+      footerLeft:
+        gIdx < CAPABILITY_GROUPS.length - 1
+          ? `Domain ${group.num} · Scroll for ${CAPABILITY_GROUPS[gIdx + 1].label}`
+          : 'All Capability Domains Explored · Scroll for Honors',
+      footerRight: `${groupSkills.length} Applied Modules`,
+      render: () => (
+        <div className="space-y-5">
+          <SlideElement from="bottom" delay={0.03}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+              <div>
+                <div className="text-[11px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1">
+                  Chapter III · Practical Capabilities ({group.num} / 04)
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
+                  <ScrambleText text={group.label.toUpperCase() + '.'} />
+                </h2>
+              </div>
+              <p className="max-w-md text-xs sm:text-sm text-gpt-lightMuted dark:text-gpt-darkMuted md:text-right leading-relaxed">
+                {group.summary}
+              </p>
+            </div>
+          </SlideElement>
 
-  const categories = [
-    { id: 'all', num: '00', label: 'All Capabilities' },
-    { id: 'desktop', num: '01', label: 'Desktop & Systems' },
-    { id: 'ai-ml', num: '02', label: 'AI & Data Science' },
-    { id: 'web', num: '03', label: 'Web & Backend' },
-    { id: 'cloud', num: '04', label: 'Cloud & DevOps' },
-  ];
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {groupSkills.map((skill, sIdx) => (
+              <SlideElement
+                key={skill.name}
+                from={sIdx % 2 === 0 ? 'left' : 'right'}
+                delay={0.08 + sIdx * 0.06}
+              >
+                <TacticalParallaxCard
+                  depth={8}
+                  className="p-5 bg-gpt-lightSurface dark:bg-gpt-darkSurface h-full"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60 text-[10px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                      <span>{skill.context}</span>
+                      <span className="text-black dark:text-white font-medium shrink-0">
+                        {skill.level} · {skill.percentage}%
+                      </span>
+                    </div>
 
-  const filteredSkills = activeCategory === 'all'
-    ? skillItems
-    : skillItems.filter(item => item.category === activeCategory);
+                    <div>
+                      <h3 className="font-condensed font-bold text-xl uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                        {skill.name}
+                      </h3>
+                      <p className="text-xs font-medium text-gpt-lightText dark:text-gpt-darkText mt-1 leading-snug">
+                        {skill.usedFor}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-1 pt-0.5">
+                      {skill.realApplications.map((app, aIdx) => (
+                        <li
+                          key={aIdx}
+                          className="flex items-start gap-2 text-[11px] text-gpt-lightMuted dark:text-gpt-darkMuted leading-snug"
+                        >
+                          <ArrowRight className="w-3 h-3 text-black dark:text-white shrink-0 mt-0.5" />
+                          <span>{app}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-4 pt-2.5 border-t border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60">
+                    <div className="w-full bg-gpt-lightBorder dark:bg-gpt-darkBorder h-1 overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${skill.percentage}%` }}
+                        transition={{ duration: 0.55, delay: 0.15 + sIdx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                        className="bg-black dark:bg-white h-full"
+                      />
+                    </div>
+                  </div>
+                </TacticalParallaxCard>
+              </SlideElement>
+            ))}
+          </div>
+        </div>
+      ),
+    };
+  });
 
   return (
-    <section id="skills" className="py-20 md:py-28 border-b border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightBg dark:bg-gpt-darkBg transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
-        {/* Section Header (Caksa .section-heading style) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-6 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
-          <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-2">
-              <span className="w-1.5 h-1.5 bg-black dark:bg-white"></span>
-              <span>03 // CAPABILITY MATRIX</span>
-            </div>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.05em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
-              TECHNICAL SPECIFICATIONS.
-            </h2>
-          </div>
-          
-          <div className="text-right">
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-              SYSTEM PROFICIENCY INDEX
-            </span>
-          </div>
-        </div>
-
-        {/* Dynamic Category Filter Bar (Caksa Selector Style) */}
-        <div className="flex flex-wrap items-center gap-2 mb-12">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 text-xs font-condensed font-bold uppercase tracking-wider transition-all border ${
-                  isActive
-                    ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-sm'
-                    : 'bg-gpt-lightSurface dark:bg-gpt-darkSurface border-gpt-lightBorder dark:border-gpt-darkBorder text-gpt-lightMuted dark:text-gpt-darkMuted hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white'
-                }`}
-              >
-                <span className="font-mono-tech text-[10px] opacity-60 mr-1.5">{cat.num}</span>
-                <span>{cat.label}</span>
-                <span className="ml-2 font-mono-tech text-[10px] opacity-60">
-                  [{cat.id === 'all' ? skillItems.length : skillItems.filter(s => s.category === cat.id).length}]
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Fluid Technical Cards Grid */}
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill, idx) => (
-              <motion.div
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, scale: 0.96, y: 15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="tech-cross p-6 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface hover:border-black dark:hover:border-white transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60">
-                    <span className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      {skill.categoryLabel}
-                    </span>
-                    <span className="font-mono-tech text-[10px] uppercase px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder text-black dark:text-white">
-                      {skill.level}
-                    </span>
-                  </div>
-
-                  <h3 className="font-condensed font-bold text-xl uppercase tracking-wider text-gpt-lightTextHeading dark:text-gpt-darkTextHeading group-hover:underline transition-colors">
-                    {skill.name}
-                  </h3>
-                  <p className="text-xs text-gpt-lightMuted dark:text-gpt-darkMuted mt-1.5 leading-relaxed">
-                    {skill.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60">
-                  <div className="flex items-center justify-between text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted mb-2">
-                    <span className="uppercase tracking-wider">CAPABILITY RATING</span>
-                    <span className="font-bold text-black dark:text-white">{skill.percentage}%</span>
-                  </div>
-                  <div className="w-full bg-gpt-lightBorder dark:bg-gpt-darkBorder h-1 overflow-hidden">
-                    <div
-                      style={{ width: `${skill.percentage}%` }}
-                      className="bg-black dark:bg-white h-full"
-                    />
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
-                    <span>SPEC TAG: {skill.tag}</span>
-                    <span>VERIFIED</span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-      </div>
-    </section>
+    <PinnedPresentationSection
+      id="skills"
+      beats={beats}
+      runwayVh={340}
+      className="bg-gpt-lightBg dark:bg-gpt-darkBg transition-colors"
+    />
   );
 }

@@ -1,235 +1,396 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Terminal, Download } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { LinkedInIcon, GithubIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 import ParticleNetwork from './ParticleNetwork';
+import ScrambleText from './ScrambleText';
+import ParallaxWalkScene from './ParallaxWalkScene';
+import { PinnedPresentationSection, SlideElement } from './ScrollChoreography';
+import skylineImg from '../assets/images/walk_surabaya_skyline_1797008143836.jpg';
 
-export default function Hero() {
+const SKYLINE_PINS = [
+  {
+    label: 'PENS Campus',
+    title: 'GDGoC PENS · R&D Web Dev',
+    detail: 'Leading web research & development at Google Developer Groups on Campus PENS.',
+    top: '38%',
+    left: '22%',
+  },
+  {
+    label: 'Web Architecture',
+    title: 'Full-Stack Engineering',
+    detail: 'React motion systems, Laravel REST APIs, and relational MySQL schemas.',
+    top: '62%',
+    left: '52%',
+  },
+  {
+    label: 'AI & Game Lab',
+    title: 'Applied ML & Game Tech',
+    detail: 'Python pipelines, IBM Granite models, and D4 Game Technology studies.',
+    top: '34%',
+    left: '76%',
+  },
+];
+
+const HERO_NODES = [
+  {
+    id: 'web',
+    label: 'R&D Web Dev',
+    stack: 'React · Laravel · REST API',
+    caption: 'R&D Web Development at GDGoC PENS & modern web systems',
+    cx: 82,
+    cy: 54,
+    poly: '82,54 260,110 165,164',
+  },
+  {
+    id: 'aiml',
+    label: 'AI & ML',
+    stack: 'Python · IBM Granite · Pandas',
+    caption: 'Automated data pipelines & decision intelligence',
+    cx: 338,
+    cy: 54,
+    poly: '140,84 338,54 238,160',
+  },
+  {
+    id: 'gametech',
+    label: 'Game & Desktop',
+    stack: 'C# · .NET · WPF · PENS',
+    caption: 'Interactive spatial software & native Windows engineering',
+    cx: 210,
+    cy: 168,
+    poly: '122,72 298,72 210,168',
+  },
+];
+
+function HeroVisualArchitecture() {
+  const [activeId, setActiveId] = useState('web');
+  const activeNode = HERO_NODES.find((n) => n.id === activeId) || HERO_NODES[0];
+
   return (
-    <section id="hero" className="relative border-b border-gpt-lightBorder dark:border-gpt-darkBorder overflow-hidden bg-gpt-lightBg dark:bg-gpt-darkBg transition-colors">
-      
-      {/* Interactive Neural / Particle Constellation Network (Inspired by aigra.id) */}
-      <ParticleNetwork />
-
-      {/* Subtle Technical Blueprint Grid Background Overlay */}
-      <div className="absolute inset-0 tech-grid-pattern opacity-25 dark:opacity-15 [mask-image:linear-gradient(180deg,white_40%,transparent_95%)] pointer-events-none" />
-
-      {/* Hero Content Container */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-24 pb-16">
-        
-        {/* Hero Main Grid: Headline & Developer Terminal Inspector */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14">
-          
-          {/* Main Headline & Bio */}
-          <div className="lg:col-span-7 space-y-6">
-
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.035em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-[1.12]">
-              Engineering scalable backends, <span className="text-gpt-lightMuted dark:text-gpt-darkMuted font-bold">practical AI models</span>, and reliable software.
-            </h1>
-
-            <p className="max-w-xl text-base sm:text-lg text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed font-sans">
-              Hi, saya <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading font-semibold">{personalInfo.name}</strong> - Software Developer di <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">PT. Novtra Tech Indonesia</strong> & mahasiswa Game Technology di <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">Politeknik Elektronika Negeri Surabaya (PENS)</strong>. Mengutamakan kode yang modular, efisien, dan berdampak nyata.
-            </p>
-
-            {/* Action CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href="#experience"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-black text-white dark:bg-white dark:text-black font-condensed font-bold text-xs tracking-widest uppercase hover:opacity-85 transition-opacity"
-              >
-                <span>EXPLORE WORK</span>
-                <ArrowDown className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-black/80 dark:border-white/80 text-black dark:text-white font-condensed font-bold text-xs tracking-widest uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
-              >
-                <LinkedInIcon className="w-3.5 h-3.5" />
-                <span>LINKEDIN</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white font-condensed font-bold text-xs tracking-widest uppercase hover:border-black dark:hover:border-white transition-colors shadow-sm"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>GITHUB</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href={personalInfo.resumePdf}
-                download
-                className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted hover:text-black dark:hover:text-white transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>RESUME.PDF</span>
-              </a>
-            </div>
-
-            {/* Quick Tech Badges */}
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
-              <span className="uppercase text-[10px] tracking-wider opacity-60 mr-1">PRIMARY TECH:</span>
-              <span className="px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white">Laravel</span>
-              <span className="px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white">Python (AI/ML)</span>
-              <span className="px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white">C# / .NET</span>
-              <span className="px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white">React</span>
-              <span className="px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white">MySQL</span>
-            </div>
-
-          </div>
-
-          {/* Right Column: Sleek Developer System Inspector (Distinct Software Engineer Component) */}
-          <div className="lg:col-span-5">
-            <div className="tech-cross border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface shadow-sm overflow-hidden">
-              
-              {/* Terminal Window Top Bar */}
-              <div className="flex items-center justify-between px-4 py-2.5 border-b border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightBg/80 dark:bg-gpt-darkBg/80 text-xs font-mono-tech">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
-                  <span className="ml-2 text-[11px] text-gpt-lightMuted dark:text-gpt-darkMuted">
-                    dedy-profile.json
-                  </span>
-                </div>
-                <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>LIVE</span>
-                </div>
-              </div>
-
-              {/* Code / Profile Spec Content */}
-              <div className="p-5 text-xs font-mono-tech space-y-2 leading-relaxed text-gpt-lightText dark:text-gpt-darkText overflow-x-auto">
-                <div>
-                  <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">// Engineering Profile Dossier</span>
-                </div>
-                <div>
-                  <span className="text-neutral-500 dark:text-neutral-400">const</span>{" "}
-                  <span className="text-black dark:text-white font-bold">engineer</span> = &#123;
-                </div>
-                <div className="pl-4 space-y-1">
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">name:</span>{" "}
-                    <span className="text-black dark:text-white font-medium">"{personalInfo.name}"</span>,
-                  </div>
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">institution:</span>{" "}
-                    <span className="text-black dark:text-white font-medium">"PENS Surabaya"</span>,
-                  </div>
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">industryRole:</span>{" "}
-                    <span className="text-black dark:text-white font-medium">"Software Dev @ PT. Novtra Tech"</span>,
-                  </div>
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">specialization:</span> [
-                    <span className="text-black dark:text-white">"Full-Stack Web"</span>,{" "}
-                    <span className="text-black dark:text-white">"AI / ML"</span>,{" "}
-                    <span className="text-black dark:text-white">"Desktop"</span>],
-                  </div>
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">notableHonors:</span> [
-                    <span className="text-black dark:text-white">"KMIPN VII (Juara 3)"</span>,{" "}
-                    <span className="text-black dark:text-white">"PERTAMUDA (Top 3)"</span>],
-                  </div>
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">currentGpa:</span>{" "}
-                    <span className="text-black dark:text-white font-bold">"3.65 / 4.00"</span>,
-                  </div>
-                  <div>
-                    <span className="text-gpt-lightMuted dark:text-gpt-darkMuted">status:</span>{" "}
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">"Active & Open for Contract"</span>
-                  </div>
-                </div>
-                <div>&#125;;</div>
-              </div>
-
-              {/* Terminal Bottom Diagnostics */}
-              <div className="px-4 py-2 border-t border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightBg/50 dark:bg-gpt-darkBg/50 flex items-center justify-between text-[10px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
-                <span>UTF-8 • JSON • 100% NOMINAL</span>
-                <span>PENS KAMPUS ITS</span>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
+    <div
+      data-tactical-target="true"
+      className="relative border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface/85 dark:bg-gpt-darkSurface/85 p-4 clip-chamfer-sm overflow-hidden"
+    >
+      <div className="flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1.5">
+        <span>System Architecture Triad</span>
+        <span>Hover node to inspect</span>
       </div>
 
-      {/* Caksa-style Architectural Stats Section (.stats) - Preserved intact as requested */}
-      <div className="border-t border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface/70 dark:bg-gpt-darkSurface/50 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Stats Intro Column */}
-            <div className="lg:col-span-4 space-y-2">
-              <div className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-                VERIFIED METRICS // 2026
+      <div className="relative w-full h-44 sm:h-48">
+        <svg
+          viewBox="0 0 420 205"
+          className="w-full h-full overflow-visible"
+          role="img"
+          aria-label="Interactive visual architecture connecting R&D Web Development, AI/ML pipelines, and Game/Desktop systems"
+        >
+          <circle
+            cx="210"
+            cy="104"
+            r="82"
+            fill="none"
+            className="stroke-black/10 dark:stroke-white/10"
+            strokeDasharray="4 4"
+          />
+          <circle
+            cx="210"
+            cy="104"
+            r="44"
+            fill="none"
+            className="stroke-black/15 dark:stroke-white/15"
+          />
+
+          <motion.polygon
+            animate={{ points: activeNode.poly }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="fill-black/[0.06] dark:fill-white/[0.08] stroke-black/45 dark:stroke-white/45"
+            strokeWidth="1.2"
+          />
+
+          {HERO_NODES.map((node) => {
+            const isSelected = node.id === activeId;
+            return (
+              <g key={`link-${node.id}`}>
+                <line
+                  x1="210"
+                  y1="104"
+                  x2={node.cx}
+                  y2={node.cy}
+                  className={
+                    isSelected
+                      ? 'stroke-black dark:stroke-white'
+                      : 'stroke-black/20 dark:stroke-white/20'
+                  }
+                  strokeWidth={isSelected ? '1.8' : '1'}
+                />
+                {isSelected && (
+                  <motion.circle
+                    r="3.5"
+                    className="fill-black dark:fill-white"
+                    initial={{ cx: 210, cy: 104, opacity: 1 }}
+                    animate={{ cx: [210, node.cx], cy: [104, node.cy], opacity: [0.2, 1, 0.2] }}
+                    transition={{ duration: 1.35, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+                )}
+              </g>
+            );
+          })}
+
+          <g transform="translate(210, 104)">
+            <rect
+              x="-13"
+              y="-13"
+              width="26"
+              height="26"
+              transform="rotate(45)"
+              className="fill-gpt-lightBg dark:fill-gpt-darkBg stroke-black dark:stroke-white"
+              strokeWidth="1.5"
+            />
+            <text
+              x="0"
+              y="3.5"
+              textAnchor="middle"
+              className="fill-black dark:fill-white text-[8px] font-mono-tech font-bold"
+            >
+              CORE
+            </text>
+          </g>
+
+          {HERO_NODES.map((node) => {
+            const isSelected = node.id === activeId;
+            return (
+              <g
+                key={node.id}
+                onMouseEnter={() => setActiveId(node.id)}
+                onClick={() => setActiveId(node.id)}
+                className="cursor-pointer"
+              >
+                <motion.rect
+                  x={node.cx - 58}
+                  y={node.cy - 20}
+                  width="116"
+                  height="40"
+                  animate={{ scale: isSelected ? 1.05 : 1 }}
+                  transition={{ duration: 0.2 }}
+                  style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
+                  className={
+                    isSelected
+                      ? 'fill-black dark:fill-white stroke-black dark:stroke-white'
+                      : 'fill-gpt-lightBg dark:fill-gpt-darkBg stroke-black/35 dark:stroke-white/35'
+                  }
+                  strokeWidth="1.2"
+                />
+                <text
+                  x={node.cx}
+                  y={node.cy - 2}
+                  textAnchor="middle"
+                  className={`text-[11px] font-condensed font-bold uppercase tracking-wider ${
+                    isSelected
+                      ? 'fill-white dark:fill-black'
+                      : 'fill-black dark:fill-white'
+                  }`}
+                >
+                  {node.label}
+                </text>
+                <text
+                  x={node.cx}
+                  y={node.cy + 12}
+                  textAnchor="middle"
+                  className={`text-[8.5px] font-mono-tech ${
+                    isSelected
+                      ? 'fill-white/80 dark:fill-black/75'
+                      : 'fill-neutral-500 dark:fill-neutral-400'
+                  }`}
+                >
+                  {node.stack}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div className="pt-2 mt-1 border-t border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 flex items-center justify-between gap-3 text-[11px] font-mono-tech">
+        <span className="text-black dark:text-white font-medium truncate">
+          {activeNode.caption}
+        </span>
+        <span className="text-gpt-lightMuted dark:text-gpt-darkMuted shrink-0 uppercase">
+          {activeNode.label}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  const beats = [
+    {
+      id: 'hero-intro',
+      label: '01 · Identity',
+      footerLeft: 'Prologue · Scroll to morph into Metrics',
+      footerRight: 'GDGoC PENS · Surabaya',
+      render: () => (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <SlideElement from="left" delay={0.05}>
+              <div className="space-y-1 pb-3 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+                <div className="text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                  R&amp;D Web Development at GDGoC PENS · Surabaya
+                </div>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-[1.04] text-balance">
+                  <ScrambleText text="de·dy ri·syal·di" />
+                </h1>
+                <div className="flex flex-wrap items-center gap-3 text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                  <span>/ˈde.di riˈʃal.di/</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="italic text-black dark:text-white">noun</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Software &amp; AI Architect</span>
+                </div>
               </div>
-              <h3 className="font-condensed font-bold text-2xl uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
-                Academic Rigor & Practical Engineering
-              </h3>
-              <p className="text-xs text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
-                Kombinasi performa akademis di PENS, rekam jejak kompetisi nasional, serta pengalaman langsung membangun solusi industri di startup teknologi.
+            </SlideElement>
+
+            <SlideElement from="bottom" delay={0.14}>
+              <HeroVisualArchitecture />
+            </SlideElement>
+
+            <SlideElement from="bottom" delay={0.22}>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href="#about"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black font-condensed font-bold text-xs tracking-widest uppercase hover:opacity-85 transition-opacity clip-chamfer-sm whitespace-nowrap shrink-0"
+                >
+                  <ScrambleText text="Enter Chapter I" />
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-black/80 dark:border-white/80 text-black dark:text-white font-condensed font-bold text-xs tracking-widest uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors clip-chamfer-sm whitespace-nowrap shrink-0"
+                >
+                  <LinkedInIcon className="w-3.5 h-3.5" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white font-condensed font-bold text-xs tracking-widest uppercase hover:border-black dark:hover:border-white transition-colors whitespace-nowrap shrink-0"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href={personalInfo.resumePdf}
+                  download
+                  className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted hover:text-black dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Resume</span>
+                </a>
+              </div>
+            </SlideElement>
+          </div>
+
+          <SlideElement from="right" delay={0.12} className="lg:col-span-6">
+            <ParallaxWalkScene
+              imageSrc={skylineImg}
+              imageAlt="Editorial monochrome ink illustration of Surabaya skyline and PENS campus"
+              chapterLabel="Prologue · Surabaya Walk"
+              locationTag="7.2797° S · 112.7975° E"
+              caption="An illustrated walk from PENS Surabaya to modern web systems"
+              pins={SKYLINE_PINS}
+              aspectClass="aspect-[16/10]"
+            />
+          </SlideElement>
+        </div>
+      ),
+    },
+    {
+      id: 'hero-metrics',
+      label: '02 · Key Metrics',
+      footerLeft: 'Metrics Snapshot · Keep scrolling for Origin Walk',
+      footerRight: 'PENS · 2026',
+      render: () => (
+        <div className="space-y-10 py-6">
+          <SlideElement from="bottom" delay={0.04}>
+            <div className="max-w-3xl space-y-3">
+              <div className="text-xs font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
+                Verified Metrics · 2026
+              </div>
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none text-balance">
+                Academic Rigor &amp; Practical Engineering.
+              </h2>
+              <p className="text-sm sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
+                Combining computer science discipline at PENS, national and international competition honors, and web R&amp;D leadership at GDGoC PENS.
               </p>
             </div>
+          </SlideElement>
 
-            {/* 3-Column Architectural Stats Grid */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0">
-              
-              {/* Stat 1 */}
-              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8 sm:pr-4">
-                <span className="font-display text-4xl sm:text-5xl lg:text-6xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block">
-                  3.65<sup className="text-xl sm:text-2xl font-mono-tech opacity-60">/4.0</sup>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-6 border-t border-gpt-lightBorder dark:border-gpt-darkBorder">
+            <SlideElement from="bottom" delay={0.12}>
+              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8">
+                <span className="font-display text-5xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
+                  3.65<sup className="text-2xl font-mono-tech opacity-60">/4.0</sup>
                 </span>
-                <span className="font-condensed font-bold text-base uppercase tracking-wider block mt-2 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
-                  PENS GPA (IPK)
+                <span className="font-condensed font-bold text-lg uppercase tracking-wider block mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                  PENS GPA
                 </span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted block mt-0.5">
+                <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block mt-1">
                   D4 Game Tech / Informatics
                 </span>
               </div>
+            </SlideElement>
 
-              {/* Stat 2 */}
-              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8 sm:pr-4">
-                <span className="font-display text-4xl sm:text-5xl lg:text-6xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block">
-                  06<sup className="text-xl sm:text-2xl font-mono-tech opacity-60">+</sup>
+            <SlideElement from="bottom" delay={0.2}>
+              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8">
+                <span className="font-display text-5xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
+                  06<sup className="text-2xl font-mono-tech opacity-60">+</sup>
                 </span>
-                <span className="font-condensed font-bold text-base uppercase tracking-wider block mt-2 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                <span className="font-condensed font-bold text-lg uppercase tracking-wider block mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
                   Verified Honors
                 </span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted block mt-0.5">
+                <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block mt-1">
                   KMIPN VII, PERTAMUDA, GSIC USA
                 </span>
               </div>
+            </SlideElement>
 
-              {/* Stat 3 */}
-              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8 sm:pr-4">
-                <span className="font-display text-4xl sm:text-5xl lg:text-6xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block">
+            <SlideElement from="bottom" delay={0.28}>
+              <div className="sm:border-l border-gpt-lightBorder dark:border-gpt-darkBorder sm:pl-8">
+                <span className="font-display text-5xl sm:text-6xl lg:text-7xl text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none block tabular-nums">
                   04
                 </span>
-                <span className="font-condensed font-bold text-base uppercase tracking-wider block mt-2 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                <span className="font-condensed font-bold text-lg uppercase tracking-wider block mt-3 text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
                   Core Verticals
                 </span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted block mt-0.5">
+                <span className="font-mono-tech text-xs text-gpt-lightMuted dark:text-gpt-darkMuted block mt-1">
                   Web, AI/ML, Desktop, Cloud
                 </span>
               </div>
-
-            </div>
-
+            </SlideElement>
           </div>
         </div>
-      </div>
+      ),
+    },
+  ];
 
-    </section>
+  return (
+    <div className="relative bg-gpt-lightBg dark:bg-gpt-darkBg transition-colors">
+      <ParticleNetwork />
+      <div className="absolute inset-0 tech-grid-pattern opacity-20 dark:opacity-15 pointer-events-none" />
+      <PinnedPresentationSection
+        id="hero"
+        beats={beats}
+        runwayVh={195}
+        className="relative z-10"
+      />
+    </div>
   );
 }

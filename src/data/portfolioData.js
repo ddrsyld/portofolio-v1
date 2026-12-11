@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Dedy Risyaldi",
-  role: "Software Developer | Machine Learning Enthusiast",
-  headline: "Building scalable web backends, machine learning pipelines, and desktop applications.",
+  role: "R&D — Web Development at GDGoC PENS | Software & AI Engineer",
+  headline: "Building scalable web architectures, practical AI pipelines, and interactive software.",
   avatar: "/pp.png",
   location: "Surabaya / Probolinggo, East Java, Indonesia",
   phone: "083191647715",
@@ -12,126 +12,166 @@ export const personalInfo = {
   github: "https://github.com/ddrsyld",
   githubDisplay: "ddrsyld",
   resumePdf: "/Dedy Risyaldi-resume.pdf",
-  bioShort: "Software Developer dengan fokus pada pengembangan web full-stack, penerapan AI/Machine Learning, dan aplikasi desktop. Berpengalaman membangun backend yang handal, integrasi AI praktis, dan solusi software terstruktur.",
-  philosophy: "Fokus membangun sistem yang efisien, mudah dikembangkan, dan memberikan solusi nyata. Saya selalu antusias mendalami alur logika di balik teknologi dan mengeksplorasi inovasi baru di software engineering dan AI.",
+  bioShort:
+    "Software Developer and R&D Web Development lead at GDGoC PENS, focused on modern web engineering, applied AI and Machine Learning, and desktop systems.",
+  philosophy:
+    "Focused on building systems that are efficient, maintainable, and deliver measurable real-world impact. Always driven to understand the core logic behind technology and explore new frontiers in web engineering and AI.",
   coreExpertise: [
     {
       title: "Full-Stack Web Dev",
       category: "Web & Backend",
-      tech: "Laravel, React, REST API, MySQL",
-      desc: "Aplikasi web modern, arsitektur RESTful API terstruktur, dan optimasi database."
+      tech: "React, Laravel, REST API, MySQL",
+      desc: "Modern web architectures, structured RESTful APIs, and relational database optimization."
     },
     {
       title: "Machine Learning & AI",
       category: "AI & Data Science",
       tech: "Python, IBM Granite, Data Pipeline",
-      desc: "Integrasi model AI/ML praktis, pipeline pengolahan data, dan analitik otomatis."
+      desc: "Practical AI/ML model integration, automated data processing pipelines, and analytical reporting."
     },
     {
       title: "Desktop App Dev",
       category: "Desktop & System",
       tech: ".NET, C#, WPF, Java SE",
-      desc: "Aplikasi native desktop Windows dengan performa tinggi dan GUI interaktif."
+      desc: "High-performance native Windows desktop software with responsive MVVM graphical interfaces."
     },
     {
       title: "Cloud & Dev Architecture",
       category: "Cloud & DevOps",
       tech: "GCP, Git Workflow, Agile Sprints",
-      desc: "Kolaborasi version control, deployment cloud, dan arsitektur sistem yang scalable."
+      desc: "Collaborative version control, cloud service deployment, and scalable system architecture."
     }
   ]
 };
 
 export const educations = [
   {
-    institution: "Politeknik Elektronika Negeri Surabaya (PENS)",
-    degree: "Game Technology (Game Technology)",
+    institution: "Electronic Engineering Polytechnic Institute of Surabaya (PENS)",
+    degree: "Bachelor of Applied Science in Game Technology (D4 Informatics)",
     period: "2025 – 2029 (Expected)",
-    score: "IPK 3.65 / 4.00",
-    description: "Mempelajari fondasi ilmu komputer, algoritma, rekayasa perangkat lunak, pemrograman interaktif, dan pengembangan sistem kolaboratif.",
-    location: "Surabaya, Jawa Timur"
+    score: "GPA 3.65 / 4.00",
+    description:
+      "Studying computer science foundations, algorithms, software engineering, interactive systems programming, and collaborative system design.",
+    location: "Surabaya, East Java"
   },
   {
     institution: "SMK Negeri 2 Kraksaan",
-    degree: "Rekayasa Perangkat Lunak (RPL)",
+    degree: "Software Engineering (RPL)",
     period: "2021 – 2024",
-    score: "Nilai 91.00 / 100",
-    description: "Mempelajari dasar pemrograman terstruktur, perancangan basis data, pengembangan web & desktop, serta praktik kerja tim perangkat lunak.",
-    location: "Probolinggo, Jawa Timur"
+    score: "Score 91.00 / 100",
+    description:
+      "Built a strong foundation in structured programming, relational database design, web and desktop development, and team-based software delivery.",
+    location: "Probolinggo, East Java"
   }
 ];
 
 export const experiences = [
   {
+    company: "GDGoC PENS",
+    subtitle: "Google Developer Groups on Campus PENS",
+    role: "R&D — Web Development",
+    period: "2026 – Present",
+    type: "Current Role",
+    location: "Surabaya, East Java",
+    tag: "Web Research & Engineering",
+    responsibilities: [
+      "Lead research and development initiatives in modern web architecture, interactive UI systems, and scalable frontend-backend workflows.",
+      "Architect and ship web platforms, technical prototypes, and reusable engineering blueprints for the PENS developer community.",
+      "Collaborate with core engineering leads to mentor members across React, modern JavaScript, RESTful APIs, and deployment standards.",
+      "Evaluate emerging web technologies, motion choreography, and AI-assisted developer tooling for practical adoption."
+    ],
+    techStack: ["React", "Modern JavaScript", "Laravel", "RESTful API", "Web Architecture", "R&D Engineering"]
+  },
+  {
     company: "PT. Novtra Tech Indonesia",
+    subtitle: "Agritech & Intelligence Solutions",
     role: "Software Developer",
-    period: "Okt 2025 – Sekarang",
-    type: "Full-Time",
+    period: "Oct 2025 – 2026",
+    type: "Past Full-Time",
     location: "Dumai, Riau & Surabaya",
     tag: "Agritech & AI",
     responsibilities: [
-      "Mengembangkan solusi agritech full-stack mencakup aplikasi mobile, dashboard web, dan RESTful API untuk digitalisasi sektor pertanian.",
-      "Membangun sistem backend yang handal menggunakan Laravel, mengelola alur data dan logika bisnis platform agritech.",
-      "Mengintegrasikan modul AI/ML berbasis Python untuk mendukung fitur analisis data dan sistem pendukung keputusan otomatis.",
-      "Merancang arsitektur basis data relasional agar proses simpan dan temu kembali data berjalan cepat dan reliabel.",
-      "Berkolaborasi lintas tim dalam merilis iterasi fitur produk secara terstruktur dan terukur."
+      "Developed full-stack agritech solutions spanning mobile apps, web dashboards, and RESTful APIs to digitize agricultural operations.",
+      "Architected reliable backend systems with Laravel, managing platform data pipelines and core business logic.",
+      "Integrated Python-based AI and Machine Learning modules for automated data analysis and decision support.",
+      "Designed relational database schemas optimized for fast storage, indexing, and dependable data retrieval."
     ],
     techStack: ["Laravel", "Python (AI/ML)", "RESTful API", "MySQL", "System Architecture", "Agritech Ecosystem"]
   },
   {
     company: "PT. Onlenkan.com",
+    subtitle: "Software & Digital Studio",
     role: "Full-Stack Developer",
-    period: "Jan 2023 – Mei 2023",
-    type: "Internship",
-    location: "Probolinggo, Jawa Timur",
+    period: "Jan 2023 – May 2023",
+    type: "Past Internship",
+    location: "Probolinggo, East Java",
     tag: "Software Studio",
     responsibilities: [
-      "Mengembangkan fitur frontend dan backend untuk berbagai kebutuhan proyek klien di software studio.",
-      "Berkolaborasi dengan tim teknis dalam membangun website yang responsif dan fungsional.",
-      "Menerapkan standar kode yang rapi, modular, dan terkelola dengan baik menggunakan Git version control."
+      "Built frontend and backend features across diverse client web projects in a fast-paced software studio.",
+      "Partnered with the engineering team to deliver responsive, functional, and maintainable web interfaces.",
+      "Applied clean, modular coding standards managed through structured Git version control workflows."
     ],
     techStack: ["Laravel", "PHP", "JavaScript", "HTML5", "CSS3", "Git"]
   }
 ];
 
-// Unified Skills Data List for Dynamic Tab-based Filtering
 export const skillItems = [
-  // Desktop Application Development
+  // Web & Backend Engineering
   {
-    name: ".NET & C# Ecosystem",
-    category: "desktop",
-    categoryLabel: "Desktop & Systems",
+    name: "React & Modern Web UI",
+    category: "web",
+    categoryLabel: "Web & Backend",
+    level: "Intermediate",
+    percentage: 78,
+    context: "GDGoC PENS · R&D Web Dev",
+    usedFor: "Building interactive web applications, motion-driven interfaces, and reusable component architectures.",
+    realApplications: [
+      "Component-driven React architectures with hooks & custom motion engines",
+      "Scroll-choreographed storytelling interfaces & responsive dashboards",
+      "R&D prototypes and web standards exploration at GDGoC PENS"
+    ]
+  },
+  {
+    name: "Laravel (PHP)",
+    category: "web",
+    categoryLabel: "Web & Backend",
+    level: "Intermediate",
+    percentage: 78,
+    context: "Production Web Backends",
+    usedFor: "Building scalable web backends, secure authentication, and core server-side business logic.",
+    realApplications: [
+      "RESTful backends & admin dashboards for production web platforms",
+      "Eloquent ORM data modeling, role permissions, and request validation",
+      "Modular service layers for maintainable multi-client systems"
+    ]
+  },
+  {
+    name: "RESTful API Architecture",
+    category: "web",
+    categoryLabel: "Web & Backend",
+    level: "Intermediate",
+    percentage: 76,
+    context: "Mobile & Web Integration",
+    usedFor: "Connecting mobile apps, web frontends, and AI services through clean HTTP contracts.",
+    realApplications: [
+      "JSON endpoint design for mobile & web dashboard synchronization",
+      "Token-based authentication, rate control, and structured error states",
+      "Integration bridge between web backends and Python ML services"
+    ]
+  },
+  {
+    name: "Relational Databases (MySQL / PostgreSQL)",
+    category: "web",
+    categoryLabel: "Web & Backend",
     level: "Intermediate",
     percentage: 75,
-    tag: "Desktop / Enterprise",
-    description: "Building native Windows applications, object-oriented architectures, and backend components with C# and .NET runtime."
-  },
-  {
-    name: "ASP.NET Core",
-    category: "desktop",
-    categoryLabel: "Desktop & Systems",
-    level: "Beginner",
-    percentage: 55,
-    tag: "Web APIs & Microservices",
-    description: "Developing basic RESTful APIs, routing configurations, and exploring ASP.NET backend architectures."
-  },
-  {
-    name: "WPF (Windows Presentation Foundation)",
-    category: "desktop",
-    categoryLabel: "Desktop & Systems",
-    level: "Intermediate",
-    percentage: 72,
-    tag: "XAML & Desktop GUI",
-    description: "Creating rich graphical user interfaces, data bindings, MVVM design patterns, and responsive desktop software."
-  },
-  {
-    name: "Java SE",
-    category: "desktop",
-    categoryLabel: "Desktop & Systems",
-    level: "Beginner",
-    percentage: 55,
-    tag: "OOP & Desktop Apps",
-    description: "Object-oriented programming fundamentals, core Java syntax, and basic client application development."
+    context: "Data Architecture",
+    usedFor: "Storing structured operational records with fast queries and strict data integrity.",
+    realApplications: [
+      "Normalized schema design for high-volume operational datasets",
+      "Query indexing & join optimization for analytical dashboards",
+      "Safe schema migrations and relational foreign-key constraints"
+    ]
   },
 
   // AI, Machine Learning & Data Science
@@ -141,8 +181,13 @@ export const skillItems = [
     categoryLabel: "AI & Data Science",
     level: "Intermediate",
     percentage: 76,
-    tag: "AI & Automation",
-    description: "Core algorithms, data analysis scripting, automation workflows, and ML model integrations."
+    context: "AI Services & Automation",
+    usedFor: "Automating data workflows, scripting analytical models, and serving ML logic.",
+    realApplications: [
+      "Backend automation scripts for recurring field data analysis",
+      "Machine learning inference modules connected to web APIs",
+      "Algorithmic problem solving and object-oriented utilities"
+    ]
   },
   {
     name: "IBM Granite Foundation Models",
@@ -150,8 +195,13 @@ export const skillItems = [
     categoryLabel: "AI & Data Science",
     level: "Intermediate",
     percentage: 75,
-    tag: "LLM & Summarization",
-    description: "Enterprise data classification, automated content summarization, and prompt engineering using IBM Granite."
+    context: "IBM Certified · NLP & Classification",
+    usedFor: "Automating text classification, insight extraction, and structured summarization.",
+    realApplications: [
+      "Enterprise document classification into structured categories",
+      "Automated summarization of operational and field reports",
+      "Structured prompt engineering for consistent model outputs"
+    ]
   },
   {
     name: "Pandas & Data Processing",
@@ -159,8 +209,13 @@ export const skillItems = [
     categoryLabel: "AI & Data Science",
     level: "Intermediate",
     percentage: 75,
-    tag: "ETL & Analytics",
-    description: "Data manipulation, dataset cleaning, aggregation, transformation, and exploratory data analysis."
+    context: "ETL & Data Preparation",
+    usedFor: "Cleaning raw messy datasets and transforming them into analytics-ready tables.",
+    realApplications: [
+      "Missing-value handling, normalization, and deduplication",
+      "Time-series & group aggregations for performance metrics",
+      "Exploratory Data Analysis (EDA) before model training"
+    ]
   },
   {
     name: "AI Decision Support Systems",
@@ -168,46 +223,71 @@ export const skillItems = [
     categoryLabel: "AI & Data Science",
     level: "Intermediate",
     percentage: 74,
-    tag: "Agritech Intelligence",
-    description: "Integrating data-driven machine learning models for actionable recommendation and automated reporting."
+    context: "Applied Intelligence",
+    usedFor: "Turning raw operational metrics into actionable recommendations for decision makers.",
+    realApplications: [
+      "Automated recommendation scoring for domain planning workflows",
+      "Scheduled diagnostic summaries surfaced in web dashboards",
+      "Bridging predictive model outputs with business rules"
+    ]
   },
 
-  // Web & Backend Engineering
+  // Desktop Application Development
   {
-    name: "Laravel (PHP)",
-    category: "web",
-    categoryLabel: "Web & Backend",
-    level: "Intermediate",
-    percentage: 78,
-    tag: "Full-Stack Backend",
-    description: "Building robust web backends, Eloquent ORM relations, authentication systems, and business logic."
-  },
-  {
-    name: "RESTful API Architecture",
-    category: "web",
-    categoryLabel: "Web & Backend",
-    level: "Intermediate",
-    percentage: 76,
-    tag: "API Engineering",
-    description: "Designing structured, secure, and well-documented HTTP endpoints for mobile and web consumption."
-  },
-  {
-    name: "Relational DB (MySQL / PostgreSQL)",
-    category: "web",
-    categoryLabel: "Web & Backend",
+    name: ".NET & C# Ecosystem",
+    category: "desktop",
+    categoryLabel: "Desktop & Systems",
     level: "Intermediate",
     percentage: 75,
-    tag: "Database Design",
-    description: "Relational database schema modeling, query optimization, indexing, and data integrity guarantees."
+    context: "Windows & Game Tech",
+    usedFor: "Building reliable native Windows software, OOP engines, and desktop utilities.",
+    realApplications: [
+      "Desktop management applications with strong type safety",
+      "Object-oriented system logic and interactive game/app mechanics",
+      "Local file & database-backed Windows client tools"
+    ]
   },
   {
-    name: "JavaScript & Modern Web (React / UI)",
-    category: "web",
-    categoryLabel: "Web & Backend",
+    name: "WPF (Windows Presentation Foundation)",
+    category: "desktop",
+    categoryLabel: "Desktop & Systems",
     level: "Intermediate",
-    percentage: 75,
-    tag: "Frontend & UI",
-    description: "Creating responsive, interactive web interfaces, state management, and modern CSS workflows."
+    percentage: 72,
+    context: "Desktop GUI & MVVM",
+    usedFor: "Designing responsive native desktop interfaces with clean data binding.",
+    realApplications: [
+      "Multi-view Windows desktop GUIs built with XAML",
+      "MVVM pattern separating UI layout from application logic",
+      "Custom desktop controls and reactive state binding"
+    ]
+  },
+  {
+    name: "ASP.NET Core",
+    category: "desktop",
+    categoryLabel: "Desktop & Systems",
+    level: "Beginner",
+    percentage: 55,
+    context: "Cross-Platform Web APIs",
+    usedFor: "Creating typed C# backend endpoints and exploring microservice patterns.",
+    realApplications: [
+      "Structured controller routing and dependency injection",
+      "Strongly-typed REST endpoints in the .NET ecosystem",
+      "Middleware configuration and request pipeline handling"
+    ]
+  },
+  {
+    name: "Java SE",
+    category: "desktop",
+    categoryLabel: "Desktop & Systems",
+    level: "Beginner",
+    percentage: 55,
+    context: "Core OOP & Client Apps",
+    usedFor: "Implementing portable object-oriented software and academic algorithm systems.",
+    realApplications: [
+      "Core object-oriented class hierarchies and data structures",
+      "Desktop client prototypes and algorithmic coursework",
+      "Cross-platform JVM console and GUI utilities"
+    ]
   },
 
   // Cloud, DevOps & Tools
@@ -217,8 +297,13 @@ export const skillItems = [
     categoryLabel: "Cloud & DevOps",
     level: "Intermediate",
     percentage: 70,
-    tag: "Cloud Infrastructure",
-    description: "Deploying web services, cloud database configurations, and utilizing managed cloud APIs."
+    context: "Cloud Deployment",
+    usedFor: "Hosting web services, managing cloud databases, and integrating managed APIs.",
+    realApplications: [
+      "Cloud environment provisioning for web & API workloads",
+      "Managed cloud storage and relational database setup",
+      "Connecting external AI & platform APIs securely"
+    ]
   },
   {
     name: "Git & GitHub Version Control",
@@ -226,8 +311,13 @@ export const skillItems = [
     categoryLabel: "Cloud & DevOps",
     level: "Intermediate",
     percentage: 78,
-    tag: "VCS & Collaboration",
-    description: "Git branching strategies, collaborative workflows, code reviews, and project repository management."
+    context: "Team Collaboration",
+    usedFor: "Coordinating multi-developer codebases safely with clean release history.",
+    realApplications: [
+      "Feature branching, pull requests, and conflict resolution",
+      "Code review workflows across frontend, backend, and ML",
+      "Structured commit history and repository maintenance"
+    ]
   },
   {
     name: "Agile & Project Management",
@@ -235,80 +325,96 @@ export const skillItems = [
     categoryLabel: "Cloud & DevOps",
     level: "Intermediate",
     percentage: 75,
-    tag: "Workflow & Sprints",
-    description: "Sprint planning, milestone tracking, cross-functional collaboration, and startup execution."
+    context: "Product Delivery",
+    usedFor: "Shipping features predictably across cross-functional engineering sprints.",
+    realApplications: [
+      "Sprint scoping, milestone tracking, and task prioritization",
+      "Coordinating mobile, backend, and AI delivery timelines",
+      "Iterative testing and stakeholder feedback cycles"
+    ]
   },
   {
-    name: "Startup & Business Strategy",
+    name: "Startup & Product Strategy",
     category: "cloud",
     categoryLabel: "Cloud & DevOps",
     level: "Intermediate",
     percentage: 72,
-    tag: "Startup Academy",
-    description: "Product-market fit validation, venture incubation, pitch deck preparation, and business growth."
+    context: "Startup Academy · PERTAMUDA",
+    usedFor: "Aligning software architecture with real user needs and venture viability.",
+    realApplications: [
+      "Problem validation & MVP scoping for digital products",
+      "Pitch deck architecture and competition presentation",
+      "Translating technical capabilities into measurable value"
+    ]
   }
 ];
 
 export const achievements = [
   {
     title: "KMIPN VII 2025",
-    subtitle: "Kompetisi Mahasiswa Informatika Politeknik Nasional",
-    award: "JUARA 3",
-    category: "Software Engineering (Insinyur Software)",
+    subtitle: "National Polytechnic Informatics Student Competition",
+    award: "3rd Place",
+    category: "Software Engineering",
     year: "2025",
     level: "National Level",
     icon: "Trophy",
-    description: "Meraih Juara 3 tingkat nasional pada kategori Insinyur Software di antara mahasiswa politeknik se-Indonesia."
+    description:
+      "Earned 3rd Place nationally in the Software Engineering category among polytechnic students across Indonesia."
   },
   {
     title: "PERTAMUDA 2025 Seed & Scale",
     subtitle: "PT Pertamina (Persero) Innovation & Incubation",
-    award: "TOP 3",
+    award: "Top 3",
     category: "Team Pe-Novtra Agritech",
     year: "2025",
     level: "National Level",
     icon: "TrendingUp",
-    description: "Mencapai posisi Top 3 Nasional bersama tim Pe-Novtra dalam ajang kompetisi inovasi dan inkubasi startup Pertamina."
+    description:
+      "Placed Top 3 nationally alongside Team Pe-Novtra in Pertamina's flagship startup innovation and incubation competition."
   },
   {
     title: "Fowler GSIC 2026",
     subtitle: "University of San Diego, USA",
-    award: "FINALIST",
+    award: "Finalist",
     category: "Global Social Innovation Challenge",
     year: "2026",
     level: "International Contest",
     icon: "Globe",
-    description: "Terpilih sebagai Global Finalist pada ajang inovasi sosial dan teknologi berkelanjutan di University of San Diego."
+    description:
+      "Selected as a Global Finalist for sustainable social and technological innovation hosted by the University of San Diego."
   },
   {
     title: "Workshop EROS 2025",
     subtitle: "Humanoid Robotics & Software Development",
-    award: "BEST PARTICIPANT",
-    category: "Divisi Software",
+    award: "Best Participant",
+    category: "Software Division",
     year: "2025",
     level: "Robotics & AI Workshop",
     icon: "Bot",
-    description: "Penghargaan Peserta Terbaik Divisi Software pada workshop robotika humanoid tingkat lanjut."
+    description:
+      "Recognized as Best Participant in the Software Division during an advanced humanoid robotics engineering workshop."
   },
   {
     title: "GenKBiz by KB Bank 2025",
-    subtitle: "KB Bukopin / KB Financial Innovation",
-    award: "FINALIST",
+    subtitle: "KB Financial Innovation Challenge",
+    award: "Finalist",
     category: "Digital Financial & Tech Innovation",
     year: "2025",
     level: "National Contest",
     icon: "Target",
-    description: "Finalis inovasi bisnis digital berbasis teknologi dan solusi layanan modern."
+    description:
+      "National finalist for technology-driven digital business innovation and modern service solutions."
   },
   {
-    title: "Program Startup Academy 2025",
+    title: "Startup Academy Program 2025",
     subtitle: "Incubation & Acceleration Mentorship",
-    award: "SELECTED FOUNDER",
+    award: "Selected Founder",
     category: "Business Mentorship",
     year: "2025",
     level: "Acceleration Program",
     icon: "Rocket",
-    description: "Terpilih mengikuti program akselerasi dan pendampingan bisnis untuk startup tahap awal."
+    description:
+      "Selected into an early-stage startup acceleration and executive mentorship program."
   }
 ];
 
@@ -318,7 +424,8 @@ export const certifications = [
     issuer: "IBM",
     badge: "Professional Excellence",
     year: "2025",
-    description: "Penerapan foundation model enterprise IBM Granite untuk klasifikasi dan ringkasan data otomatis.",
+    description:
+      "Applying IBM Granite enterprise foundation models for automated data classification and summarization.",
     credentialUrl: "https://www.linkedin.com/in/dedy-risyaldi-981543262"
   },
   {
@@ -326,23 +433,26 @@ export const certifications = [
     issuer: "HACKTIV8",
     badge: "Selected Developer",
     year: "2025",
-    description: "Program akselerasi developer mahasiswa dalam prinsip rekayasa perangkat lunak modern dan kolaboratif.",
+    description:
+      "Developer acceleration program focused on modern software engineering principles and collaborative workflows.",
     credentialUrl: "https://www.linkedin.com/in/dedy-risyaldi-981543262"
   },
   {
-    title: "Belajar Dasar AI",
+    title: "Fundamentals of Artificial Intelligence",
     issuer: "Dicoding Indonesia",
     badge: "Verified Certificate",
     year: "2024",
-    description: "Fondasi Machine Learning, Deep Learning, Supervised & Unsupervised Learning.",
+    description:
+      "Core foundations of Machine Learning, Deep Learning, Supervised Learning, and Unsupervised Learning.",
     credentialUrl: "https://www.linkedin.com/in/dedy-risyaldi-981543262"
   },
   {
-    title: "Memulai Pemrograman dengan Python",
+    title: "Getting Started with Python Programming",
     issuer: "Dicoding Indonesia",
     badge: "Verified Certificate",
     year: "2024",
-    description: "Sintaks Python, kontrol alur, fungsi, paradigma OOP, dan pengolahan data dasar.",
+    description:
+      "Python syntax, control flow, functions, object-oriented paradigms, and foundational data manipulation.",
     credentialUrl: "https://www.linkedin.com/in/dedy-risyaldi-981543262"
   },
   {
@@ -350,15 +460,17 @@ export const certifications = [
     issuer: "Data Science Credential",
     badge: "Verified Certificate",
     year: "2024",
-    description: "Manipulasi DataFrame, pembersihan dataset, agregasi data, dan integrasi pipeline data analitik.",
+    description:
+      "DataFrame manipulation, dataset cleaning, data aggregation, and analytical pipeline integration.",
     credentialUrl: "https://www.linkedin.com/in/dedy-risyaldi-981543262"
   },
   {
-    title: "Belajar Dasar Visualisasi Data",
+    title: "Fundamentals of Data Visualization",
     issuer: "Dicoding Indonesia",
     badge: "Verified Certificate",
     year: "2024",
-    description: "Exploratory Data Analysis (EDA) dan visualisasi data yang komunikatif dan efektif.",
+    description:
+      "Exploratory Data Analysis (EDA) and clear, communicative visual presentation of quantitative insights.",
     credentialUrl: "https://www.linkedin.com/in/dedy-risyaldi-981543262"
   }
 ];

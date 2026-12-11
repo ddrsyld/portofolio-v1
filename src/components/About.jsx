@@ -1,144 +1,185 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Sparkles, GraduationCap, ArrowUpRight, CheckCircle2, User } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { personalInfo, educations } from '../data/portfolioData';
+import TacticalParallaxCard from './TacticalParallaxCard';
+import ScrambleText from './ScrambleText';
+import ParallaxWalkScene from './ParallaxWalkScene';
+import { PinnedPresentationSection, SlideElement } from './ScrollChoreography';
+import architectWalkImg from '../assets/images/walk_workspace_architect_1797008145058.jpg';
+
+const ABOUT_PINS = [
+  {
+    label: 'The Builder',
+    title: 'Everyday Discipline',
+    detail: 'Focused on clean system logic, maintainable APIs, and purposeful engineering.',
+    top: '36%',
+    left: '48%',
+  },
+  {
+    label: 'GDGoC PENS',
+    title: 'R&D Web Development',
+    detail: 'Leading web architecture research and engineering prototypes at campus.',
+    top: '44%',
+    left: '24%',
+  },
+];
 
 export default function About() {
   const specs = [
-    { label: 'AFFILIATION', value: 'Politeknik Elektronika Negeri Surabaya' },
-    { label: 'STUDY PROGRAM', value: 'Game Technology (Game Technology)' },
-    { label: 'ACADEMIC PERIOD', value: '2025 – 2029 (Expected)' },
-    { label: 'ACADEMIC GPA', value: '3.65 / 4.00' },
-    { label: 'INDUSTRY ROLE', value: 'Software Developer at PT. Novtra Tech' },
-    { label: 'BASE LOCATION', value: 'Surabaya / Probolinggo, Jawa Timur' },
+    { label: 'Affiliation', value: 'PENS Surabaya' },
+    { label: 'Study Program', value: 'Game Technology (D4 Informatics)' },
+    { label: 'Current Role', value: 'R&D — Web Development at GDGoC PENS' },
+    { label: 'Academic GPA', value: '3.65 / 4.00' },
+    { label: 'Academic Period', value: '2025 – 2029 (Expected)' },
+    { label: 'Base Location', value: 'Surabaya / Probolinggo, East Java' },
   ];
 
-  return (
-    <section id="about" className="py-20 md:py-28 border-b border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightBg dark:bg-gpt-darkBg transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
-        {/* Section Header (Caksa .section-heading style) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-6 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
-          <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-2">
-              <span className="w-1.5 h-1.5 bg-black dark:bg-white"></span>
-              <span>01 // PROFILE & DOSSIER</span>
+  const beats = [
+    {
+      id: 'about-dossier',
+      label: '01 · Origin & Dossier',
+      footerLeft: 'Chapter I · Keep scrolling for Academic Formation',
+      footerRight: 'Surabaya Research Base',
+      render: () => (
+        <div className="space-y-6">
+          <SlideElement from="bottom" delay={0.03}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+              <div>
+                <div className="text-[11px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1">
+                  Chapter I · The Origin Walk
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
+                  <ScrambleText text="ORIGIN & PHILOSOPHY." />
+                </h2>
+              </div>
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
+                Surabaya · PENS
+              </span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.05em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
-              ORIGIN & PHILOSOPHY.
-            </h2>
-          </div>
-          
-          <div className="text-right">
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-              SURABAYA RESEARCH BASE // PENS
-            </span>
+          </SlideElement>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <SlideElement from="left" delay={0.1} className="lg:col-span-6">
+              <ParallaxWalkScene
+                imageSrc={architectWalkImg}
+                imageAlt="Editorial ink illustration of software engineer walking past modern studio buildings"
+                chapterLabel="Scene 01 · Morning Walk"
+                locationTag="Surabaya"
+                caption="Passing studios on the way to research and build web systems"
+                pins={ABOUT_PINS}
+                aspectClass="aspect-[4/3]"
+              />
+            </SlideElement>
+
+            <SlideElement from="right" delay={0.16} className="lg:col-span-6">
+              <TacticalParallaxCard
+                depth={9}
+                className="bg-gpt-lightSurface dark:bg-gpt-darkSurface p-6 sm:p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 border border-gpt-lightBorder dark:border-gpt-darkBorder p-0.5 bg-gpt-lightBg dark:bg-gpt-darkBg">
+                        <img
+                          src={personalInfo.avatar}
+                          alt={personalInfo.name}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover grayscale contrast-125"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <h3 className="font-condensed font-bold text-lg uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                          {personalInfo.name}
+                        </h3>
+                        <p className="text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                          Dossier · 2026
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-black dark:text-white">
+                      Verified
+                    </span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {specs.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="flex flex-col sm:flex-row sm:items-baseline justify-between py-1.5 border-b border-gpt-lightBorder/50 dark:border-gpt-darkBorder/50 text-xs"
+                      >
+                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
+                          {item.label}
+                        </span>
+                        <span className="font-medium text-gpt-lightTextHeading dark:text-gpt-darkTextHeading sm:text-right mt-0.5 sm:mt-0 tabular-nums">
+                          {item.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-gpt-lightBorder dark:border-gpt-darkBorder">
+                    <div className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1.5">
+                      Engineering Creed
+                    </div>
+                    <blockquote className="text-xs sm:text-sm text-gpt-lightText dark:text-gpt-darkText leading-relaxed italic">
+                      &ldquo;{personalInfo.philosophy}&rdquo;
+                    </blockquote>
+                  </div>
+                </div>
+              </TacticalParallaxCard>
+            </SlideElement>
           </div>
         </div>
+      ),
+    },
+    {
+      id: 'about-formation',
+      label: '02 · Academic Formation',
+      footerLeft: 'Academic Formation · Keep scrolling for Field Operations',
+      footerRight: 'PENS & SMKN 2 Kraksaan',
+      render: () => (
+        <div className="space-y-8">
+          <SlideElement from="bottom" delay={0.04}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+              <div>
+                <div className="flex items-center gap-2 text-[11px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1">
+                  <GraduationCap className="w-3.5 h-3.5 text-black dark:text-white" />
+                  <span>Chapter I · Academic Background &amp; Narrative</span>
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
+                  FORMATION ARCHIVE.
+                </h2>
+              </div>
+            </div>
+          </SlideElement>
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Technical Dossier Card */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Dossier Card with Corner Markers */}
-            <div className="tech-cross border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface p-6 sm:p-8">
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 border border-gpt-lightBorder dark:border-gpt-darkBorder p-0.5">
-                    <img
-                      src={personalInfo.avatar}
-                      alt={personalInfo.name}
-                      className="w-full h-full object-cover grayscale contrast-125"
-                      onError={(e) => {
-                        e.currentTarget.src = 'https://ui-avatars.com/api/?name=Dedy+Risyaldi&background=171717&color=fff';
-                      }}
-                    />
-                  </div>
+          <SlideElement from="bottom" delay={0.1}>
+            <p className="max-w-4xl text-sm sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
+              I am a Software Developer and currently <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">R&amp;D — Web Development at GDGoC PENS</strong>, focused on modern web architectures, applied AI and Machine Learning pipelines, and high-performance desktop applications while studying Game Technology at{' '}
+              <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                Electronic Engineering Polytechnic Institute of Surabaya (PENS)
+              </strong>.
+            </p>
+          </SlideElement>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {educations.map((edu, idx) => (
+              <SlideElement key={idx} from={idx === 0 ? 'left' : 'right'} delay={0.16 + idx * 0.08}>
+                <TacticalParallaxCard
+                  depth={7}
+                  className="p-6 sm:p-7 bg-gpt-lightSurface dark:bg-gpt-darkSurface h-full"
+                >
                   <div>
-                    <h3 className="font-condensed font-bold text-lg uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
-                      {personalInfo.name}
-                    </h3>
-                    <p className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      DOSSIER // ID: 2026-DR
-                    </p>
-                  </div>
-                </div>
-
-                <span className="px-2 py-0.5 border border-black/30 dark:border-white/30 text-[10px] font-mono-tech uppercase">
-                  VERIFIED
-                </span>
-              </div>
-
-              {/* Specification Table (Caksa .dossier-specs style) */}
-              <div className="space-y-3">
-                {specs.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col sm:flex-row sm:items-baseline justify-between py-2 border-b border-gpt-lightBorder/50 dark:border-gpt-darkBorder/50 text-xs"
-                  >
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      {item.label}
-                    </span>
-                    <span className="font-medium text-gpt-lightTextHeading dark:text-gpt-darkTextHeading text-right mt-0.5 sm:mt-0">
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Philosophy Quote */}
-              <div className="mt-6 pt-5 border-t border-gpt-lightBorder dark:border-gpt-darkBorder">
-                <div className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-2">
-                  ENGINEERING CREED
-                </div>
-                <blockquote className="text-xs sm:text-sm text-gpt-lightText dark:text-gpt-darkText leading-relaxed italic border-l-2 border-black dark:border-white pl-3.5">
-                  "{personalInfo.philosophy}"
-                </blockquote>
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* Right Column: Narrative & Education Records */}
-          <div className="lg:col-span-7 space-y-8">
-            
-            {/* Narrative Paragraphs */}
-            <div className="space-y-4 text-sm sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
-              <p>
-                Saya adalah Software Developer yang berfokus pada arsitektur web terukur, integrasi model AI/Machine Learning, dan pengembangan aplikasi desktop berperforma tinggi. Saat ini sedang menempuh studi di <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">Politeknik Elektronika Negeri Surabaya (PENS)</strong> serta aktif berkontribusi di industri teknologi sebagai Software Developer di <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">PT. Novtra Tech Indonesia</strong>.
-              </p>
-              <p>
-                Pendekatan rekayasa saya berakar pada pemahaman komprehensif atas alur logika sistem: mulai dari perancangan skema basis data relasional, efisiensi endpoint API, pipeline machine learning otomatis berbasis Python, hingga implementasi antarmuka native Windows yang intuitif.
-              </p>
-            </div>
-
-            {/* Academic Credentials & Education Records */}
-            <div className="pt-4 space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
-                <div className="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-                  <GraduationCap className="w-4 h-4 text-black dark:text-white" />
-                  <span>ACADEMIC BACKGROUND & FORMATION</span>
-                </div>
-                <span className="text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
-                  RECORD ARCHIVE
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                {educations.map((edu, idx) => (
-                  <div
-                    key={idx}
-                    className="p-6 border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface hover:border-black dark:hover:border-white transition-all group"
-                  >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
                       <div>
-                        <div className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-                          FORMATION // 0{idx + 1}
+                        <div className="text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                          0{idx + 1} · {edu.location}
                         </div>
-                        <h4 className="font-condensed font-bold text-xl uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading mt-0.5 group-hover:underline">
+                        <h4 className="font-condensed font-bold text-xl uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading mt-0.5">
                           {edu.institution}
                         </h4>
                         <p className="text-xs font-medium text-gpt-lightText dark:text-gpt-darkText mt-0.5">
@@ -146,36 +187,35 @@ export default function About() {
                         </p>
                       </div>
 
-                      <div className="flex sm:flex-col items-start sm:items-end gap-1.5 shrink-0">
-                        <span className="px-2.5 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder font-mono-tech text-xs text-black dark:text-white">
-                          {edu.period}
-                        </span>
+                      <div className="flex sm:flex-col items-start sm:items-end gap-1 shrink-0 font-mono-tech text-xs tabular-nums">
+                        <span className="text-black dark:text-white">{edu.period}</span>
                         {edu.score && (
-                          <span className="text-[11px] font-mono-tech font-bold text-black dark:text-white">
+                          <span className="text-[11px] font-bold text-black dark:text-white">
                             {edu.score}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="text-xs text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed pt-2 border-t border-gpt-lightBorder/50 dark:border-gpt-darkBorder/50">
+                    <p className="text-xs text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed pt-3 border-t border-gpt-lightBorder/50 dark:border-gpt-darkBorder/50">
                       {edu.description}
                     </p>
-
-                    <div className="mt-3 flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      <span>LOCATION: {edu.location}</span>
-                      <span>STATUS: VERIFIED</span>
-                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
+                </TacticalParallaxCard>
+              </SlideElement>
+            ))}
           </div>
-
         </div>
+      ),
+    },
+  ];
 
-      </div>
-    </section>
+  return (
+    <PinnedPresentationSection
+      id="about"
+      beats={beats}
+      runwayVh={210}
+      className="bg-gpt-lightBg dark:bg-gpt-darkBg transition-colors"
+    />
   );
 }

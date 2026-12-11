@@ -1,110 +1,190 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, ArrowUpRight, Check, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { experiences } from '../data/portfolioData';
+import TacticalParallaxCard from './TacticalParallaxCard';
+import ScrambleText from './ScrambleText';
+import ParallaxWalkScene from './ParallaxWalkScene';
+import { PinnedPresentationSection, SlideElement } from './ScrollChoreography';
+import agritechImg from '../assets/images/walk_agritech_field_1797008146333.jpg';
+import skylineImg from '../assets/images/walk_surabaya_skyline_1797008143836.jpg';
+import gameLabImg from '../assets/images/walk_game_lab_1797008146198.jpg';
+
+const SCENE_CONFIG = [
+  {
+    img: skylineImg,
+    alt: 'Editorial ink illustration of Surabaya tech campus for GDGoC PENS',
+    chapterLabel: 'Mission 01 · GDGoC PENS',
+    locationTag: '2026 – Present',
+    caption: 'Research & Engineering in modern web architecture at PENS',
+    pins: [
+      {
+        label: 'R&D Web Lab',
+        title: 'GDGoC PENS',
+        detail: 'Leading web R&D initiatives, UI systems, and developer tooling.',
+        top: '38%',
+        left: '68%',
+      },
+    ],
+  },
+  {
+    img: agritechImg,
+    alt: 'Editorial ink illustration of agritech valley for PT. Novtra Tech Indonesia',
+    chapterLabel: 'Mission 02 · PT. Novtra Tech',
+    locationTag: 'Oct 2025 – 2026',
+    caption: 'Full-stack agritech platforms with Laravel backends & Python AI',
+    pins: [
+      {
+        label: 'Scouting Drone',
+        title: 'Field Telemetry',
+        detail: 'Automated spatial data feeding Python ML decision systems.',
+        top: '26%',
+        left: '58%',
+      },
+    ],
+  },
+  {
+    img: gameLabImg,
+    alt: 'Editorial ink illustration of engineering workbench for PT. Onlenkan.com',
+    chapterLabel: 'Mission 03 · PT. Onlenkan.com',
+    locationTag: 'Jan – May 2023',
+    caption: 'Full-stack client web delivery in an agile software studio',
+    pins: [
+      {
+        label: 'Studio Craft',
+        title: 'Client Web Systems',
+        detail: 'Modular Laravel & JavaScript production features.',
+        top: '44%',
+        left: '26%',
+      },
+    ],
+  },
+];
 
 export default function Experience() {
-  return (
-    <section id="experience" className="py-20 md:py-28 border-b border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface/40 dark:bg-gpt-darkSurface/30 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
-        {/* Section Header (Caksa .section-heading style) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-6 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
-          <div>
-            <div className="flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-2">
-              <span className="w-1.5 h-1.5 bg-black dark:bg-white"></span>
-              <span>02 // FIELD WORK & MISSIONS</span>
+  const beats = experiences.map((exp, idx) => {
+    const scene = SCENE_CONFIG[idx] || SCENE_CONFIG[0];
+    return {
+      id: `exp-${idx}`,
+      label: `0${idx + 1} · ${exp.company}`,
+      footerLeft:
+        idx < experiences.length - 1
+          ? `Mission 0${idx + 1} · Scroll for next operation`
+          : 'Operations Log Complete · Scroll for Practical Capabilities',
+      footerRight: exp.period,
+      render: () => (
+        <div className="space-y-6">
+          <SlideElement from="bottom" delay={0.03}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+              <div>
+                <div className="text-[11px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1">
+                  Chapter II · Field Operations (0{idx + 1} / 0{experiences.length})
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
+                  <ScrambleText text="CAREER & OPERATIONS." />
+                </h2>
+              </div>
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
+                {exp.type} · {exp.period}
+              </span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.05em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-none">
-              CAREER & OPERATIONS.
-            </h2>
-          </div>
-          
-          <div className="text-right">
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-              ENGINEERING LOG // 2023 – PRESENT
-            </span>
-          </div>
-        </div>
+          </SlideElement>
 
-        {/* Missions Timeline (Caksa style) */}
-        <div className="space-y-8">
-          {experiences.map((exp, idx) => (
-            <div
-              key={idx}
-              className="tech-cross border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightBg dark:bg-gpt-darkBg p-6 sm:p-10 hover:border-black dark:hover:border-white transition-all group"
-            >
-              
-              {/* Mission Header */}
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <SlideElement from="left" delay={0.1} className="lg:col-span-5">
+              <ParallaxWalkScene
+                imageSrc={scene.img}
+                imageAlt={scene.alt}
+                chapterLabel={scene.chapterLabel}
+                locationTag={scene.locationTag}
+                caption={scene.caption}
+                pins={scene.pins}
+                aspectClass="aspect-[4/3]"
+              />
+            </SlideElement>
+
+            <SlideElement from="right" delay={0.16} className="lg:col-span-7">
+              <TacticalParallaxCard
+                depth={7}
+                className="bg-gpt-lightBg dark:bg-gpt-darkBg p-6 sm:p-8"
+              >
                 <div>
-                  <div className="flex items-center gap-3 mb-1.5">
-                    <span className="font-mono-tech text-xs uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      MISSION // 0{idx + 1}
-                    </span>
-                    <span className="text-gpt-lightBorder dark:text-gpt-darkBorder">•</span>
-                    <span className="px-2 py-0.5 border border-gpt-lightBorder dark:border-gpt-darkBorder font-mono-tech text-[10px] uppercase text-black dark:text-white">
-                      {exp.type}
-                    </span>
-                    <span className="text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      {exp.tag}
-                    </span>
-                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-1.5 text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                        <span className="text-black dark:text-white font-semibold">{exp.type}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{exp.tag}</span>
+                        {exp.subtitle && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>{exp.subtitle}</span>
+                          </>
+                        )}
+                      </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading group-hover:underline">
-                    {exp.company}
-                  </h3>
-                  <div className="font-condensed font-bold text-base uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted mt-0.5">
-                    {exp.role}
-                  </div>
-                </div>
-
-                {/* Right Metadata */}
-                <div className="lg:text-right space-y-1">
-                  <div className="font-mono-tech text-xs font-bold text-black dark:text-white">
-                    {exp.period}
-                  </div>
-                  <div className="font-mono-tech text-[11px] text-gpt-lightMuted dark:text-gpt-darkMuted">
-                    LOC: {exp.location}
-                  </div>
-                </div>
-              </div>
-
-              {/* Responsibilities & Deliverables */}
-              <div className="py-6 space-y-3">
-                <div className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-2">
-                  KEY DELIVERABLES & RESPONSIBILITIES
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {exp.responsibilities.map((resp, rIdx) => (
-                    <div key={rIdx} className="flex items-start gap-2.5 text-xs text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
-                      <ArrowRight className="w-3.5 h-3.5 text-black dark:text-white shrink-0 mt-0.5" />
-                      <span>{resp}</span>
+                      <h3 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
+                        <ScrambleText text={exp.company} />
+                      </h3>
+                      <div className="font-condensed font-bold text-base uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted mt-0.5">
+                        {exp.role}
+                      </div>
                     </div>
-                  ))}
+
+                    <div className="sm:text-right space-y-1 font-mono-tech">
+                      <div className="text-xs font-bold text-black dark:text-white tabular-nums">
+                        {exp.period}
+                      </div>
+                      <div className="text-[11px] text-gpt-lightMuted dark:text-gpt-darkMuted">
+                        {exp.location}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="py-5 space-y-2.5">
+                    <div className="text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1.5">
+                      Key Deliverables &amp; Responsibilities
+                    </div>
+                    <div className="space-y-2">
+                      {exp.responsibilities.map((resp, rIdx) => (
+                        <div
+                          key={rIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 text-black dark:text-white shrink-0 mt-0.5" />
+                          <span>{resp}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-gpt-lightBorder dark:border-gpt-darkBorder flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                    <span className="uppercase tracking-wider opacity-70 mr-1">Stack:</span>
+                    {exp.techStack.map((tech, tIdx) => (
+                      <span key={tIdx} className="text-black dark:text-white">
+                        {tech}
+                        {tIdx < exp.techStack.length - 1 && (
+                          <span className="ml-3 text-gpt-lightMuted dark:text-gpt-darkMuted" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-
-              {/* Tech Stack Specs Strip */}
-              <div className="pt-5 border-t border-gpt-lightBorder dark:border-gpt-darkBorder flex flex-wrap items-center gap-2">
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted mr-2">
-                  DEPLOYED STACK:
-                </span>
-                {exp.techStack.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-2.5 py-1 text-[11px] font-mono-tech border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface dark:bg-gpt-darkSurface text-black dark:text-white hover:border-black dark:hover:border-white transition-colors"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-            </div>
-          ))}
+              </TacticalParallaxCard>
+            </SlideElement>
+          </div>
         </div>
+      ),
+    };
+  });
 
-      </div>
-    </section>
+  return (
+    <PinnedPresentationSection
+      id="experience"
+      beats={beats}
+      runwayVh={285}
+      className="bg-gpt-lightSurface/40 dark:bg-gpt-darkSurface/30 transition-colors"
+    />
   );
 }
