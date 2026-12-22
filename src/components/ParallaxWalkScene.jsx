@@ -15,6 +15,7 @@ export default function ParallaxWalkScene({
   pins = [],
   aspectClass = 'aspect-[4/3]',
   mobileHeightClass = 'h-28 sm:h-40 lg:h-auto',
+  loading = 'lazy',
   className = '',
 }) {
   const containerRef = useRef(null);
@@ -98,6 +99,8 @@ export default function ParallaxWalkScene({
             <img
               src={imageSrc}
               alt={imageAlt}
+              loading={loading}
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
               className="w-full h-full object-contain mix-blend-multiply dark:invert dark:mix-blend-screen select-none transition-transform duration-500"

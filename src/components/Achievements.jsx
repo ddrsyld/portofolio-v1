@@ -74,49 +74,51 @@ export default function Achievements() {
                 from={idx === 0 ? 'left' : idx === 2 ? 'right' : 'bottom'}
                 delay={0.08 + idx * 0.08}
               >
-                <TacticalParallaxCard
-                  as="a"
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  depth={9}
-                  className="p-3 sm:p-6 bg-gpt-lightBg dark:bg-gpt-darkBg block group h-full"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-1.5 sm:pb-4 mb-1.5 sm:mb-4 border-b border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60">
-                      <span className="font-mono-tech text-[10px] sm:text-[11px] text-gpt-lightMuted dark:text-gpt-darkMuted tabular-nums">
-                        0{num} · {item.year}
+                <article className="h-full">
+                  <TacticalParallaxCard
+                    as="a"
+                    href={personalInfo.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    depth={9}
+                    className="p-3 sm:p-6 bg-gpt-lightBg dark:bg-gpt-darkBg block group h-full"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 pb-1.5 sm:pb-4 mb-1.5 sm:mb-4 border-b border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60">
+                        <span className="font-mono-tech text-[10px] sm:text-[11px] text-gpt-lightMuted dark:text-gpt-darkMuted tabular-nums">
+                          0{num} · {item.year}
+                        </span>
+                        <span className="font-condensed font-bold text-[11px] sm:text-xs uppercase tracking-wider text-black dark:text-white">
+                          {item.award}
+                        </span>
+                      </div>
+
+                      <div className="hidden sm:flex items-center gap-2.5 mb-2 text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
+                        <IconComp className="w-4 h-4 text-black dark:text-white shrink-0" />
+                        <span className="uppercase">{item.category}</span>
+                      </div>
+
+                      <h3 className="font-condensed font-bold text-base sm:text-2xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading group-hover:underline transition-colors sm:mt-2 mb-0.5 sm:mb-1 leading-tight truncate sm:whitespace-normal">
+                        {item.title}
+                      </h3>
+
+                      <div className="text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted mb-1 sm:mb-3 truncate">
+                        {item.subtitle}
+                      </div>
+
+                      <p className="text-[11px] sm:text-xs text-gpt-lightMuted dark:text-gpt-darkMuted leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-2 sm:mt-6 pt-1.5 sm:pt-4 border-t border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60 flex items-center justify-between text-[9px] sm:text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
+                      <span>{item.level}</span>
+                      <span className="group-hover:text-black dark:group-hover:text-white flex items-center gap-1 font-semibold">
+                        Verify <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </span>
-                      <span className="font-condensed font-bold text-[11px] sm:text-xs uppercase tracking-wider text-black dark:text-white">
-                        {item.award}
-                      </span>
                     </div>
-
-                    <div className="hidden sm:flex items-center gap-2.5 mb-2 text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
-                      <IconComp className="w-4 h-4 text-black dark:text-white shrink-0" />
-                      <span className="uppercase">{item.category}</span>
-                    </div>
-
-                    <h3 className="font-condensed font-bold text-base sm:text-2xl uppercase tracking-tight text-gpt-lightTextHeading dark:text-gpt-darkTextHeading group-hover:underline transition-colors sm:mt-2 mb-0.5 sm:mb-1 leading-tight truncate sm:whitespace-normal">
-                      {item.title}
-                    </h3>
-
-                    <div className="text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted mb-1 sm:mb-3 truncate">
-                      {item.subtitle}
-                    </div>
-
-                    <p className="text-[11px] sm:text-xs text-gpt-lightMuted dark:text-gpt-darkMuted leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-2 sm:mt-6 pt-1.5 sm:pt-4 border-t border-gpt-lightBorder/60 dark:border-gpt-darkBorder/60 flex items-center justify-between text-[9px] sm:text-[10px] font-mono-tech uppercase tracking-wider text-gpt-lightMuted dark:text-gpt-darkMuted">
-                    <span>{item.level}</span>
-                    <span className="group-hover:text-black dark:group-hover:text-white flex items-center gap-1 font-semibold">
-                      Verify <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </span>
-                  </div>
-                </TacticalParallaxCard>
+                  </TacticalParallaxCard>
+                </article>
               </SlideElement>
             );
           })}

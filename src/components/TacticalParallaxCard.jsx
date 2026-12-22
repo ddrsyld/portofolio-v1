@@ -59,7 +59,8 @@ export default function TacticalParallaxCard({
       `radial-gradient(380px circle at ${x}% ${y}%, rgba(128,128,128,0.14), transparent 65%)`
   );
 
-  const Component = as === 'a' ? motion.a : motion.div;
+  const Component =
+    as === 'a' ? motion.a : as === 'article' ? motion.article : motion.div;
 
   return (
     <div style={{ perspective: 1100 }} className="h-full">

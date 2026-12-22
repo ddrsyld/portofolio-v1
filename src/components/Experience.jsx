@@ -105,6 +105,7 @@ export default function Experience() {
 
             <SlideElement from="right" delay={0.16} className="lg:col-span-7">
               <TacticalParallaxCard
+                as="article"
                 depth={7}
                 className="bg-gpt-lightBg dark:bg-gpt-darkBg p-3.5 sm:p-8"
               >

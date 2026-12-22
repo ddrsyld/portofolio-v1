@@ -62,7 +62,7 @@ export default function About() {
             <SlideElement from="left" delay={0.1} className="lg:col-span-6">
               <ParallaxWalkScene
                 imageSrc={architectWalkImg}
-                imageAlt="Editorial ink illustration of software engineer walking past modern studio buildings"
+                imageAlt="Ilustrasi perjalanan Software Engineer dan Innovation Enthusiast di Surabaya menuju riset web modern GDGoC PENS"
                 chapterLabel="Scene 01 · Morning Walk"
                 locationTag="Surabaya"
                 caption="Passing studios on the way to research and build web systems"
@@ -83,7 +83,9 @@ export default function About() {
                       <div className="w-9 h-9 sm:w-11 sm:h-11 border border-gpt-lightBorder dark:border-gpt-darkBorder p-0.5 bg-gpt-lightBg dark:bg-gpt-darkBg shrink-0">
                         <img
                           src={personalInfo.avatar}
-                          alt={personalInfo.name}
+                          alt="Dedy Risyaldi Mahasiswa Berprestasi PENS dan Core Team GDGoC PENS"
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover grayscale contrast-125"
                           onError={(e) => {
@@ -162,7 +164,7 @@ export default function About() {
 
           <SlideElement from="bottom" delay={0.1}>
             <p className="max-w-4xl text-xs sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none">
-              I am a Software Developer and currently <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">R&amp;D — Web Development at GDGoC PENS</strong>, focused on modern web architectures, applied AI and Machine Learning pipelines, and high-performance desktop applications while studying Game Technology at{' '}
+              I am Dedy Risyaldi, a <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">Software Engineer</strong>, <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">Innovation Enthusiast</strong>, and <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">Mahasiswa Berprestasi PENS</strong> serving as <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">Core Team GDGoC PENS</strong> (R&amp;D — Web Development). Focused on modern web architectures, applied AI and Machine Learning pipelines, and high-performance desktop applications while studying Game Technology at{' '}
               <strong className="text-gpt-lightTextHeading dark:text-gpt-darkTextHeading">
                 Electronic Engineering Polytechnic Institute of Surabaya (PENS)
               </strong>.
@@ -173,6 +175,7 @@ export default function About() {
             {educations.map((edu, idx) => (
               <SlideElement key={idx} from={idx === 0 ? 'left' : 'right'} delay={0.16 + idx * 0.08}>
                 <TacticalParallaxCard
+                  as="article"
                   depth={7}
                   className="p-3.5 sm:p-7 bg-gpt-lightSurface dark:bg-gpt-darkSurface h-full"
                 >
@@ -182,9 +185,9 @@ export default function About() {
                         <div className="text-[10px] sm:text-[11px] font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
                           0{idx + 1} · {edu.location}
                         </div>
-                        <h4 className="font-condensed font-bold text-base sm:text-xl uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading mt-0.5 leading-snug">
+                        <h3 className="font-condensed font-bold text-base sm:text-xl uppercase tracking-wide text-gpt-lightTextHeading dark:text-gpt-darkTextHeading mt-0.5 leading-snug">
                           {edu.institution}
-                        </h4>
+                        </h3>
                         <p className="text-[11px] sm:text-xs font-medium text-gpt-lightText dark:text-gpt-darkText mt-0.5 truncate">
                           {edu.degree}
                         </p>

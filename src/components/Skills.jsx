@@ -74,6 +74,7 @@ export default function Skills() {
                 delay={0.08 + sIdx * 0.06}
               >
                 <TacticalParallaxCard
+                  as="article"
                   depth={8}
                   className="p-2.5 sm:p-5 bg-gpt-lightSurface dark:bg-gpt-darkSurface h-full"
                 >

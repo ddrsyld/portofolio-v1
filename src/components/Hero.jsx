@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { LinkedInIcon, GithubIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
@@ -33,196 +32,6 @@ const SKYLINE_PINS = [
   },
 ];
 
-const HERO_NODES = [
-  {
-    id: 'web',
-    label: 'R&D Web Dev',
-    stack: 'React · Laravel · REST API',
-    caption: 'R&D Web Development at GDGoC PENS & modern web systems',
-    cx: 82,
-    cy: 54,
-    poly: '82,54 260,110 165,164',
-  },
-  {
-    id: 'aiml',
-    label: 'AI & ML',
-    stack: 'Python · IBM Granite · Pandas',
-    caption: 'Automated data pipelines & decision intelligence',
-    cx: 338,
-    cy: 54,
-    poly: '140,84 338,54 238,160',
-  },
-  {
-    id: 'gametech',
-    label: 'Game & Desktop',
-    stack: 'C# · .NET · WPF · PENS',
-    caption: 'Interactive spatial software & native Windows engineering',
-    cx: 210,
-    cy: 168,
-    poly: '122,72 298,72 210,168',
-  },
-];
-
-function HeroVisualArchitecture() {
-  const [activeId, setActiveId] = useState('web');
-  const activeNode = HERO_NODES.find((n) => n.id === activeId) || HERO_NODES[0];
-
-  return (
-    <div
-      data-tactical-target="true"
-      className="relative border border-gpt-lightBorder dark:border-gpt-darkBorder bg-gpt-lightSurface/85 dark:bg-gpt-darkSurface/85 p-2.5 sm:p-4 clip-chamfer-sm overflow-hidden"
-    >
-      <div className="flex items-center justify-between text-[9px] sm:text-[10px] font-mono-tech uppercase tracking-widest text-gpt-lightMuted dark:text-gpt-darkMuted mb-1 sm:mb-1.5">
-        <span>System Architecture Triad</span>
-        <span className="hidden sm:inline">Hover node to inspect</span>
-        <span className="sm:hidden">Tap node</span>
-      </div>
-
-      <div className="relative w-full h-32 sm:h-48">
-        <svg
-          viewBox="0 0 420 205"
-          className="w-full h-full overflow-visible"
-          role="img"
-          aria-label="Interactive visual architecture connecting R&D Web Development, AI/ML pipelines, and Game/Desktop systems"
-        >
-          <circle
-            cx="210"
-            cy="104"
-            r="82"
-            fill="none"
-            className="stroke-black/10 dark:stroke-white/10"
-            strokeDasharray="4 4"
-          />
-          <circle
-            cx="210"
-            cy="104"
-            r="44"
-            fill="none"
-            className="stroke-black/15 dark:stroke-white/15"
-          />
-
-          <motion.polygon
-            animate={{ points: activeNode.poly }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="fill-black/[0.06] dark:fill-white/[0.08] stroke-black/45 dark:stroke-white/45"
-            strokeWidth="1.2"
-          />
-
-          {HERO_NODES.map((node) => {
-            const isSelected = node.id === activeId;
-            return (
-              <g key={`link-${node.id}`}>
-                <line
-                  x1="210"
-                  y1="104"
-                  x2={node.cx}
-                  y2={node.cy}
-                  className={
-                    isSelected
-                      ? 'stroke-black dark:stroke-white'
-                      : 'stroke-black/20 dark:stroke-white/20'
-                  }
-                  strokeWidth={isSelected ? '1.8' : '1'}
-                />
-                {isSelected && (
-                  <motion.circle
-                    r="3.5"
-                    className="fill-black dark:fill-white"
-                    initial={{ cx: 210, cy: 104, opacity: 1 }}
-                    animate={{ cx: [210, node.cx], cy: [104, node.cy], opacity: [0.2, 1, 0.2] }}
-                    transition={{ duration: 1.35, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                )}
-              </g>
-            );
-          })}
-
-          <g transform="translate(210, 104)">
-            <rect
-              x="-13"
-              y="-13"
-              width="26"
-              height="26"
-              transform="rotate(45)"
-              className="fill-gpt-lightBg dark:fill-gpt-darkBg stroke-black dark:stroke-white"
-              strokeWidth="1.5"
-            />
-            <text
-              x="0"
-              y="3.5"
-              textAnchor="middle"
-              className="fill-black dark:fill-white text-[8px] font-mono-tech font-bold"
-            >
-              CORE
-            </text>
-          </g>
-
-          {HERO_NODES.map((node) => {
-            const isSelected = node.id === activeId;
-            return (
-              <g
-                key={node.id}
-                onMouseEnter={() => setActiveId(node.id)}
-                onClick={() => setActiveId(node.id)}
-                className="cursor-pointer"
-              >
-                <motion.rect
-                  x={node.cx - 58}
-                  y={node.cy - 20}
-                  width="116"
-                  height="40"
-                  animate={{ scale: isSelected ? 1.05 : 1 }}
-                  transition={{ duration: 0.2 }}
-                  style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
-                  className={
-                    isSelected
-                      ? 'fill-black dark:fill-white stroke-black dark:stroke-white'
-                      : 'fill-gpt-lightBg dark:fill-gpt-darkBg stroke-black/35 dark:stroke-white/35'
-                  }
-                  strokeWidth="1.2"
-                />
-                <text
-                  x={node.cx}
-                  y={node.cy - 2}
-                  textAnchor="middle"
-                  className={`text-[11px] font-condensed font-bold uppercase tracking-wider ${
-                    isSelected
-                      ? 'fill-white dark:fill-black'
-                      : 'fill-black dark:fill-white'
-                  }`}
-                >
-                  {node.label}
-                </text>
-                <text
-                  x={node.cx}
-                  y={node.cy + 12}
-                  textAnchor="middle"
-                  className={`text-[8.5px] font-mono-tech ${
-                    isSelected
-                      ? 'fill-white/80 dark:fill-black/75'
-                      : 'fill-neutral-500 dark:fill-neutral-400'
-                  }`}
-                >
-                  {node.stack}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      <div className="pt-1.5 sm:pt-2 mt-1 border-t border-gpt-lightBorder/70 dark:border-gpt-darkBorder/70 flex items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono-tech">
-        <span className="text-black dark:text-white font-medium truncate">
-          {activeNode.caption}
-        </span>
-        <span className="text-gpt-lightMuted dark:text-gpt-darkMuted shrink-0 uppercase hidden sm:inline">
-          {activeNode.label}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export default function Hero() {
   const beats = [
     {
@@ -236,7 +45,7 @@ export default function Hero() {
             <SlideElement from="left" delay={0.05}>
               <div className="space-y-0.5 sm:space-y-1 pb-2 sm:pb-3 border-b border-gpt-lightBorder dark:border-gpt-darkBorder">
                 <div className="text-[10px] sm:text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted">
-                  R&amp;D Web Development at GDGoC PENS · Surabaya
+                  Core Team GDGoC PENS (R&amp;D Web Dev) · Surabaya
                 </div>
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] tracking-[-0.04em] text-gpt-lightTextHeading dark:text-gpt-darkTextHeading leading-[1.04] text-balance">
                   <ScrambleText text="de·dy ri·syal·di" />
@@ -246,16 +55,15 @@ export default function Hero() {
                   <span aria-hidden="true">·</span>
                   <span className="italic text-black dark:text-white">noun</span>
                   <span aria-hidden="true">·</span>
-                  <span>Software &amp; AI Architect</span>
+                  <span>Software Engineer &amp; Innovation Enthusiast</span>
                 </div>
+                <p className="text-[11px] sm:text-xs font-mono-tech text-gpt-lightMuted dark:text-gpt-darkMuted pt-0.5">
+                  Mahasiswa Berprestasi PENS · Core Team GDGoC PENS
+                </p>
               </div>
             </SlideElement>
 
             <SlideElement from="bottom" delay={0.14}>
-              <HeroVisualArchitecture />
-            </SlideElement>
-
-            <SlideElement from="bottom" delay={0.22}>
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 pt-0.5 sm:pt-1">
                 <a
                   href="#about"
@@ -302,13 +110,14 @@ export default function Hero() {
           <SlideElement from="right" delay={0.12} className="lg:col-span-6">
             <ParallaxWalkScene
               imageSrc={skylineImg}
-              imageAlt="Editorial monochrome ink illustration of Surabaya skyline and PENS campus"
+              imageAlt="Ilustrasi Surabaya skyline dan kampus PENS — Dedy Risyaldi Mahasiswa Berprestasi PENS, Core Team GDGoC PENS, Software Engineer"
               chapterLabel="Prologue · Surabaya Walk"
               locationTag="7.2797° S · 112.7975° E"
               caption="An illustrated walk from PENS Surabaya to modern web systems"
               pins={SKYLINE_PINS}
               aspectClass="aspect-[16/10]"
               mobileHeightClass="h-24 sm:h-40 lg:h-auto"
+              loading="eager"
             />
           </SlideElement>
         </div>
@@ -330,7 +139,7 @@ export default function Hero() {
                 Academic Rigor &amp; Practical Engineering.
               </h2>
               <p className="text-xs sm:text-base text-gpt-lightMuted dark:text-gpt-darkMuted leading-relaxed">
-                Combining computer science discipline at PENS, national and international competition honors, and web R&amp;D leadership at GDGoC PENS.
+                Combining computer science discipline as Mahasiswa Berprestasi PENS, national and international competition honors, and web R&amp;D leadership as Core Team GDGoC PENS.
               </p>
             </div>
           </SlideElement>

@@ -23,7 +23,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Index Navigation */}
-          <div className="flex flex-wrap items-center gap-5 font-condensed font-bold text-xs uppercase tracking-widest">
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-5 font-condensed font-bold text-xs uppercase tracking-widest">
             <a href="#about" className="text-gpt-lightMuted dark:text-gpt-darkMuted hover:text-black dark:hover:text-white transition-colors">
               About
             </a>
@@ -68,7 +68,7 @@ export default function Footer() {
               <span>Top</span>
               <ArrowUp className="w-3 h-3" />
             </button>
-          </div>
+          </nav>
         </div>
 
         {/* Clean Bottom Copyright */}
